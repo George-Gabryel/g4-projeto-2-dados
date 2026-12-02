@@ -126,8 +126,7 @@ export async function renderWorkspace(view, context) {
           !filters.neighborhood &&
           !filters.cycle &&
           context.user.views.includes("reports")
-            ? historicalChart("c3", filters.district) +
-              historicalFigure("cycle", { collapsed: true })
+            ? historicalChart("c3", filters.district)
             : bars(
                 data.byCycle,
                 "idv",
@@ -147,8 +146,7 @@ export async function renderWorkspace(view, context) {
           '<p><i class="legend-edl"></i> Locais de EDL</p><p>Clique em uma EDL para ver os círculos de 300 e 400 metros e abrir a análise por estação.</p>' +
           "<p>O contorno municipal do IBGE está disponível offline. As ruas online podem ser ativadas no controle de camadas. As posições estimadas são identificadas nos pontos.</p></aside></div>" +
           '<p id="map-status" class="data-note" role="status">Carregando os pontos…</p>' +
-          historicalChart("c1", filters.district) +
-          historicalFigure("distance", { collapsed: true }),
+          historicalChart("c1", filters.district),
       );
       await drawMap("geographic-map", filters, (id) => {
         selectedStation = id;
@@ -189,8 +187,7 @@ export async function renderWorkspace(view, context) {
         "beforeend",
         '<p class="data-note">Para planejar novas instalações, considere também a cobertura das EDLs, a população e a qualidade da base.</p>' +
           (historicalConsolidated && !filters.neighborhood && !filters.cycle
-            ? historicalChart("c5", filters.district) +
-              historicalFigure("ranking", { collapsed: true })
+            ? historicalChart("c5", filters.district)
             : bars(
                 data.byNeighborhood,
                 "idv",

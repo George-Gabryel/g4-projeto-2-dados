@@ -361,16 +361,9 @@ td small {
 .download-item:hover {
   background: #123c48;
 }
-.historical-figure summary {
-  cursor: pointer;
-  font-weight: 600;
-}
 .historical-figure figure {
   margin: 0;
   max-width: 1040px;
-}
-.historical-figure[open] figure {
-  margin-top: 16px;
 }
 .historical-figure img {
   display: block;

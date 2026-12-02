@@ -61,6 +61,9 @@ th{color:var(--ink-2);font-weight:600}
 .incorporado .card{margin:0;padding:20px;border-radius:11px}
 .incorporado .q{margin:6px 0 14px}
 .incorporado .ctl>div{min-width:0}
+.png-download{margin-inline-start:auto;padding:6px 10px;border:1px solid var(--axis);border-radius:8px;color:var(--ink-2);font-size:13px;text-decoration:none}
+.png-download:hover{background:var(--grid);color:var(--ink)}
+.png-download:focus-visible{outline:2px solid var(--dentro);outline-offset:2px}
 @media(max-width:480px){.incorporado .card{padding:14px}}
 </style>
 </head>
@@ -110,6 +113,7 @@ const esconder = () => { tt.style.opacity = 0; };
 const DS_OPC = [["Todos", "Todos os DS"]].concat(D.ordem_ds.map(d => [d, "DS " + d]));
 const CARDS = [
   {id: "c1", tag: "V1", dados: D.c1, tipo: "faixa", min: 300, filtro: "Distrito sanitário", opcoes: DS_OPC,
+   png: "g2_idv_por_faixa.png",
    titulo: "IPO, IDO e IDV por distância até a EDL mais próxima, por distrito sanitário",
    pergunta: "Em cada distrito, os indicadores mudam conforme a distância até a EDL mais próxima aumenta?",
    quem: v => v === "Todos" ? "todo o Recife" : "DS " + v, todo: v => v === "Todos" ? "todo o Recife" : "todo o DS " + v,
@@ -120,6 +124,7 @@ const CARDS = [
    quem: v => v === "Todos" ? "ciclos 1 a 12" : "ciclo " + v, todo: v => v === "Todos" ? "todos os ciclos" : "todo o ciclo " + v,
    nota: "Cada barra junta as leituras daquele ciclo nas OVTs da faixa de distância. Com um ciclo só, as faixas mais distantes têm poucas armadilhas."},
   {id: "c3", tag: "V3", dados: D.c3, tipo: "ciclo", min: 100, filtro: "Distrito sanitário", opcoes: DS_OPC,
+   png: "g1_idv_por_ciclo.png",
    titulo: "IPO, IDO e IDV a cada ciclo, por distrito sanitário",
    pergunta: "Como o indicador evoluiu a cada ciclo em cada distrito?",
    quem: v => v === "Todos" ? "todo o Recife" : "DS " + v, todo: v => v === "Todos" ? "todo o Recife" : "todo o DS " + v,
@@ -132,6 +137,7 @@ const CARDS = [
 ];
 
 CARDS.push({id: "c5", tag: "V5", dados: D.c5, tipo: "rank", min: 300, filtro: "Distrito sanitário", opcoes: DS_OPC,
+   png: "g6_bairros_maior_menor_idv.png",
    titulo: "Ranking de bairros por IPO, IDO e IDV, por distrito sanitário",
    pergunta: "Quais bairros têm os maiores e os menores valores em cada distrito?",
    quem: v => v === "Todos" ? "bairros de todo o Recife" : "bairros do DS " + v, todo: v => v === "Todos" ? "todo o Recife" : "todo o DS " + v,
@@ -159,6 +165,7 @@ function montar() {
         <div><label id="${c.id}-li">Indicador</label><div class="seg" role="group" aria-labelledby="${c.id}-li">
           ${Object.keys(IND).map(k => `<button data-k="${k}" title="${IND[k].dica}">${k}</button>`).join("")}</div></div>
         ${c.tipo === "rank" ? `<div><label class="chk"><input type="checkbox" id="${c.id}-peq"> Incluir bairros de amostra pequena (&lt; ${c.min} armadilhas)</label></div>` : ""}
+        ${incorporado && c.png ? `<a class="png-download" href="./${c.png}?download=1">Baixar PNG do Recife</a>` : ""}
       </div>
       <div class="grafico" id="${c.id}-g" tabindex="0" role="region" aria-labelledby="${c.id}-t"></div>
       <p class="nota" id="${c.id}-n">${esc(c.nota)}</p>
