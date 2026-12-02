@@ -41,8 +41,10 @@ No Linux e macOS, use `.venv-assistente/bin/python`. Crie `frontend/.env` usando
 `gpt-6-luna`, configurável com `ARGOS_OPENAI_MODEL`. Em `frontend/`, rode `npm ci` e
 `npm start`. Use `ARGOS_MCP_PYTHON` se o Python estiver em outro ambiente.
 
-O backend Node usa a API Responses da OpenAI e chama as ferramentas do
-[`src/argos_mcp.py`](../src/argos_mcp.py), um servidor FastMCP em Python acessado via stdio.
+O backend Node usa a API Responses da OpenAI em [`backend/assistant.mjs`](backend/assistant.mjs)
+e chama o servidor FastMCP em Python via stdio. Em [`src/argos_mcp/`](../src/argos_mcp/),
+`servidor.py` registra as ferramentas, `consultas.py` define as consultas e `banco.py`
+abre as conexões de leitura.
 O servidor expõe consultas agregadas de leitura com parâmetros definidos e envia somente
 o resultado dessas consultas e a conversa à API. As ferramentas de OVT e EDL leem o banco
 histórico do repositório. A ferramenta do Sinan usa o Neon se `ARGOS_MCP_NEON_URL` estiver
