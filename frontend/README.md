@@ -22,6 +22,38 @@ A conta administrativa inicial é admin@argos.local. A senha é gerada e exibida
 
 As permissões são verificadas na API. Contas de demonstração são habilitadas somente com o servidor vinculado a loopback e ARGOS_ALLOW_DEMO diferente de false.
 
+## Assistente de dados
+
+Em **Gestão** ou **Diretoria**, abra **Assistente de dados**. Pergunte, por exemplo, quantas
+ovitrampas distintas há no histórico, como o IDV varia dentro e fora de 400 m ou quantas notificações
+de dengue foram registradas em Recife. Cada resposta mostra as fontes efetivamente consultadas.
+A conversa fica na aba do navegador até iniciar uma nova ou recarregar a página.
+
+Na raiz do repositório, prepare o ambiente Python do servidor MCP:
+
+```powershell
+python -m venv .venv-assistente
+.\.venv-assistente\Scripts\python.exe -m pip install -r requirements-assistente.txt
+```
+
+No Linux e macOS, use `.venv-assistente/bin/python`. Crie `frontend/.env` usando
+`frontend/.env.example` e preencha `OPENAI_API_KEY` com uma chave válida. O modelo padrão é
+`gpt-6-luna`, configurável com `ARGOS_OPENAI_MODEL`. Em `frontend/`, rode `npm ci` e
+`npm start`. Use `ARGOS_MCP_PYTHON` se o Python estiver em outro ambiente.
+
+O backend Node usa a API Responses da OpenAI e chama as ferramentas do
+[`src/argos_mcp.py`](../src/argos_mcp.py), um servidor FastMCP em Python acessado via stdio.
+O servidor expõe consultas agregadas de leitura com parâmetros definidos e envia somente
+o resultado dessas consultas e a conversa à API. As ferramentas de OVT e EDL leem o banco
+histórico do repositório. A ferramenta do Sinan usa o Neon se `ARGOS_MCP_NEON_URL` estiver
+configurada, com uma conta de leitura das tabelas `arbo_*`. Quando essa fonte não retorna
+dados, tenta o backup SQLite do pipeline e depois a cópia pública agregada versionada.
+
+Para conectar um cliente MCP independente, configure o executável Python do ambiente como comando,
+os argumentos `["-m", "src.argos_mcp"]` e a raiz do repositório como diretório de trabalho.
+As ferramentas podem ser chamadas sem chave da OpenAI em um cliente MCP. Passe
+`ARGOS_MCP_NEON_URL` no ambiente do cliente para usar o Neon.
+
 ## Banco e fontes
 
 - runtime/operacional.db armazena usuários, sessões, cadastros, coletas, leituras, manutenção e auditoria. Esse diretório é ignorado pelo Git.

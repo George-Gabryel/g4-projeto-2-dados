@@ -40,6 +40,7 @@ import {
 } from "./auth.mjs";
 import { isDate } from "../model.mjs";
 import { arbovirusOverview } from "./arboviruses.mjs";
+import { createAssistant } from "./assistant.mjs";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -68,6 +69,7 @@ const PUBLIC_FILES = new Set([
   "ui/historical-charts.mjs",
   "ui/historical-figures.mjs",
   "ui/arboviruses.mjs",
+  "ui/assistant.mjs",
   "ui/panels.mjs",
   "ui/map.mjs",
   "ui/api.mjs",
@@ -82,13 +84,13 @@ function json(response, status, data, headers = {}) {
   response.writeHead(status, { "Content-Type": MIME[".json"], ...headers });
   response.end(JSON.stringify(data));
 }
-async function body(request) {
+async function body(request, limitKb = 3072) {
   let size = 0;
   const parts = [];
   for await (const part of request) {
     size += part.length;
-    if (size > 3 * 1024 * 1024)
-      throw new HttpError(413, "O envio excede o limite de 3 MB.");
+    if (size > limitKb * 1024)
+      throw new HttpError(413, "O envio excede o limite de " + (limitKb === 3072 ? "3 MB" : limitKb + " KB") + ".");
     parts.push(part);
   }
   try {
@@ -125,6 +127,12 @@ export function createApplication(options = {}) {
   );
   const files = listAnalysisFiles();
   const attempts = new Map();
+  const assistant = options.assistant || createAssistant({
+    historicalPath: resolve(options.historicalPath || HISTORICAL_DB),
+    sinanPath: resolve(options.sinanPath || SINAN_DB),
+    snapshotPath: resolve(options.sinanSnapshotPath || SINAN_SNAPSHOT),
+  });
+  const asking = new Set();
   const secure = process.env.ARGOS_HTTPS === "true";
 
   const server = createServer(async (request, response) => {
@@ -283,6 +291,21 @@ export function createApplication(options = {}) {
             history.edls,
           ),
         );
+      }
+      if (path === "/api/assistant" && method === "GET") {
+        requireView(user, "assistant");
+        return json(response, 200, { enabled: assistant.enabled });
+      }
+      if (path === "/api/assistant" && method === "POST") {
+        requireView(user, "assistant");
+        if (asking.has(user.id))
+          throw new HttpError(429, "Aguarde a resposta anterior para enviar outra pergunta.");
+        asking.add(user.id);
+        try {
+          return json(response, 200, await assistant.ask(await body(request, 128)));
+        } finally {
+          asking.delete(user.id);
+        }
       }
       if (path === "/api/station" && method === "GET") {
         requireView(user, "analysis");
