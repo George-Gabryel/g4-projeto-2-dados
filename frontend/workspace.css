@@ -341,12 +341,12 @@ td small {
   font-size: 0.95rem;
   line-height: 1.7;
 }
-.main-charts iframe {
+.historical-chart {
+  display: block;
   width: 100%;
-  height: 880px;
-  border: 1px solid #294457;
-  border-radius: 7px;
-  background: white;
+  height: 540px;
+  margin: 0 0 20px;
+  border: 0;
 }
 .download-item {
   display: inline-block;
@@ -766,9 +766,6 @@ td small {
   }
   #geographic-map {
     height: 450px;
-  }
-  .main-charts iframe {
-    height: 720px;
   }
   .user-access div {
     max-width: 140px;

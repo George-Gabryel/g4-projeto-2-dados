@@ -11,6 +11,7 @@ import {
 } from "./panels.mjs";
 import { drawMap, destroyMap } from "./map.mjs";
 import { fieldOverview } from "./field-overview.mjs";
+import { historicalChart } from "./historical-charts.mjs";
 
 const filters = {
   district: "",
@@ -70,6 +71,8 @@ export async function renderWorkspace(view, context) {
       ],
     };
     const [title, subtitle] = names[view];
+    const historicalConsolidated =
+      filters.source === "historical" && filters.mode === "consolidated";
     const relevant = ["map", "priority"].includes(view)
       ? { neighborhood: true, source: view === "priority" }
       : { source: true, cycle: true };
@@ -116,10 +119,17 @@ export async function renderWorkspace(view, context) {
               ? "collection"
               : "reports") +
           '">Abrir operação</button></section>' +
-          '<div class="chart-columns">' +
-          bars(data.byCycle, "idv", "Evolução de ovos por leitura examinada") +
-          qualityCard(data) +
-          "</div>",
+          (historicalConsolidated &&
+          !filters.neighborhood &&
+          !filters.cycle &&
+          context.user.views.includes("reports")
+            ? historicalChart("c3", filters.district)
+            : bars(
+                data.byCycle,
+                "idv",
+                "Evolução de ovos por leitura examinada",
+              )) +
+          qualityCard(data),
       );
       if (context.user.role === "campo") {
         container.insertAdjacentHTML("beforeend", fieldOverview(data, filters));
@@ -132,7 +142,8 @@ export async function renderWorkspace(view, context) {
           '<aside class="map-explainer"><h3>Leitura do mapa</h3><p><i class="legend-ovt"></i> Ovitrampas</p>' +
           '<p><i class="legend-edl"></i> Locais de EDL</p><p>Clique em uma EDL para ver os círculos de 300 e 400 metros e abrir a análise por estação.</p>' +
           "<p>O contorno municipal do IBGE está disponível offline. As ruas online podem ser ativadas no controle de camadas. As posições estimadas são identificadas nos pontos.</p></aside></div>" +
-          '<p id="map-status" class="data-note" role="status">Carregando os pontos…</p>',
+          '<p id="map-status" class="data-note" role="status">Carregando os pontos…</p>' +
+          historicalChart("c1", filters.district),
       );
       await drawMap("geographic-map", filters, (id) => {
         selectedStation = id;
@@ -144,24 +155,13 @@ export async function renderWorkspace(view, context) {
         "beforeend",
         sourceNote(data) +
           indicatorCards(data.summary) +
-          '<div class="chart-columns">' +
-          bars(
-            data.byNeighborhood,
-            "eggs",
-            "Ovos por bairro · até 12 bairros",
-          ) +
-          bars(data.byNeighborhood, "examined", "Leituras nos mesmos bairros") +
-          "</div>" +
           '<section class="chart-panel"><h3>Indicadores por território</h3>' +
           indicatorTable(
             filters.district ? data.byNeighborhood : data.byDistrict,
           ) +
           "</section>" +
-          '<section class="chart-panel main-charts"><header><div><h3>Painel consolidado da main</h3><p>As seis visualizações originais da equipe, com seus próprios filtros.</p></div>' +
-          '<a class="button secondary" href="/analysis-files/graficos/barras_com_filtros.html" target="_blank" rel="noopener">Abrir painel completo</a></header>' +
-          '<p class="data-note">Este painel mantém o consolidado da main, incluindo 1.011 leituras preenchidas por média. ' +
-          "Os filtros desta seção são independentes dos filtros acima.</p>" +
-          '<iframe title="Seis gráficos da análise histórica da main" src="/analysis-files/graficos/barras_com_filtros.html" loading="lazy"></iframe></section>' +
+          historicalChart("c2", filters.cycle) +
+          historicalChart("c4") +
           '<section class="chart-panel"><h3>Arquivos da análise</h3><div id="analysis-downloads">Carregando arquivos…</div></section>' +
           '<details class="chart-panel"><summary>Figuras Python da equipe</summary><div id="python-gallery" class="python-gallery"></div></details>',
       );
@@ -200,13 +200,15 @@ export async function renderWorkspace(view, context) {
     if (view === "priority") {
       container.insertAdjacentHTML(
         "beforeend",
-        '<p class="data-note">Triagem descritiva por IDV. A coluna de leituras mostra o esforço de coleta. A seleção de novas instalações exige avaliar cobertura, população e a qualidade da base.</p>' +
-          bars(
-            data.byNeighborhood,
-            "idv",
-            "Bairros com maior IDV no recorte",
-            10,
-          ) +
+        '<p class="data-note">Para planejar novas instalações, considere também a cobertura das EDLs, a população e a qualidade da base.</p>' +
+          (historicalConsolidated && !filters.neighborhood && !filters.cycle
+            ? historicalChart("c5", filters.district)
+            : bars(
+                data.byNeighborhood,
+                "idv",
+                "Bairros com maior IDV no recorte",
+                10,
+              )) +
           '<section class="chart-panel"><h3>Agenda de manutenção</h3><div id="maintenance-content"></div></section>',
       );
       const { items } = await api("/api/maintenance");
@@ -300,7 +302,11 @@ async function station(container, context) {
     ">400 metros</option></select></label>" +
     '<label>Regra dos dados<select id="station-mode"><option value="consolidated">Consolidado da main</option><option value="observed"' +
     (filters.mode === "observed" ? " selected" : "") +
-    '>Somente contagens observadas</option></select></label></div><div id="station-result"></div>';
+    '>Somente contagens observadas</option></select></label></div><div id="station-result"></div>' +
+    historicalChart(
+      "c6",
+      state.edl.find((row) => row.id === selectedStation)?.district,
+    );
   async function update() {
     selectedStation = $("#station-select").value;
     selectedRadius = $("#station-radius").value;

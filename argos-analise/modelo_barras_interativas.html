@@ -49,6 +49,19 @@ th:first-child,td:first-child,th.t,td.t{text-align:left}
 th{color:var(--ink-2);font-weight:600}
 .vazio{padding:28px;text-align:center;color:var(--ink-2);border:1px dashed var(--axis);border-radius:8px}
 #tt{position:fixed;pointer-events:none;opacity:0;transition:opacity .08s;background:var(--ink);color:var(--surface);padding:7px 10px;border-radius:8px;font-size:12.5px;line-height:1.4;max-width:280px;z-index:10}
+.incorporado{
+  color-scheme:dark;
+  --page:transparent; --surface:#0a2133; --ink:#edf5fb; --ink-2:#b8cdda; --muted:#93aabd;
+  --grid:#1b3a50; --axis:#35576d; --ring:#1b3a50; --banda:rgba(173,204,222,.18);
+  --dentro:#519cf3; --fora:#f58b59;
+}
+.incorporado body{font-family:"Segoe UI Variable","Segoe UI",system-ui,sans-serif}
+.incorporado main{max-width:none;margin:0;padding:0}
+.incorporado main>h1,.incorporado .lead{display:none}
+.incorporado .card{margin:0;padding:20px;border-radius:11px}
+.incorporado .q{margin:6px 0 14px}
+.incorporado .ctl>div{min-width:0}
+@media(max-width:480px){.incorporado .card{padding:14px}}
 </style>
 </head>
 <body>
@@ -130,20 +143,24 @@ CARDS.push({id: "c6", tag: "V6", dados: D.c6.s, tipo: "serie", min: 0, filtro: "
    quem: v => v === "Todos" ? "todo o Recife" : "DS " + v, todo: v => v === "Todos" ? "todo o Recife" : "todo o DS " + v, nota: ""});
 
 const estado = {};
+const parametros = new URLSearchParams(location.search);
+const grafico = CARDS.find(c => c.id === parametros.get("grafico"));
+const incorporado = Boolean(grafico && window.parent !== window);
+
 function montar() {
   const raiz = document.getElementById("cards");
-  CARDS.forEach(c => {
+  (grafico ? [grafico] : CARDS).forEach(c => {
     estado[c.id] = {f: null, ind: "IDV", peq: false};
     const sec = document.createElement("section"); sec.className = "card"; sec.setAttribute("aria-labelledby", c.id + "-t");
-    sec.innerHTML = `<h2 id="${c.id}-t"><span class="tag">${c.tag}</span>${esc(c.titulo)}</h2>
-      <p class="q">${esc(c.pergunta)}</p>
+    sec.innerHTML = `<h2 id="${c.id}-t">${incorporado ? "" : `<span class="tag">${c.tag}</span>`}${esc(c.titulo)}</h2>
+      <p class="q">${incorporado ? "Histórico consolidado · ciclos 1 a 12 de 2026 · inclui contagens estimadas por média" : esc(c.pergunta)}</p>
       <div class="ctl">
         <div><label for="${c.id}-f">${esc(c.filtro)}</label><select id="${c.id}-f"></select></div>
         <div><label id="${c.id}-li">Indicador</label><div class="seg" role="group" aria-labelledby="${c.id}-li">
           ${Object.keys(IND).map(k => `<button data-k="${k}" title="${IND[k].dica}">${k}</button>`).join("")}</div></div>
         ${c.tipo === "rank" ? `<div><label class="chk"><input type="checkbox" id="${c.id}-peq"> Incluir bairros de amostra pequena (&lt; ${c.min} armadilhas)</label></div>` : ""}
       </div>
-      <div class="grafico" id="${c.id}-g"></div>
+      <div class="grafico" id="${c.id}-g" tabindex="0" role="region" aria-labelledby="${c.id}-t"></div>
       <p class="nota" id="${c.id}-n">${esc(c.nota)}</p>
       <details><summary>Ver tabela equivalente</summary><div class="tab" id="${c.id}-t2"></div></details>`;
     raiz.appendChild(sec);
@@ -158,6 +175,10 @@ function montar() {
     } else {
       c.opcoes.forEach(([v, r]) => { const o = document.createElement("option"); o.value = v; o.textContent = r; sel.appendChild(o); });
       estado[c.id].f = c.opcoes[0][0];
+    }
+    const filtro = parametros.get("filtro");
+    if (grafico && Array.from(sel.options).some(o => o.value === filtro)) {
+      estado[c.id].f = filtro;
     }
     sel.value = estado[c.id].f;
     sel.addEventListener("change", () => { estado[c.id].f = sel.value; desenhar(c); });
@@ -335,7 +356,18 @@ function desenhar(c) {
     `<td>${fN(ind(b, "IDV"))}</td><td>${fN(ind(b, "IPO"))}</td><td>${fN(ind(b, "IDO"))}</td><td class="t">${b.pequena ? "pequena (< " + c.min + ")" : "ok"}</td></tr>`).join("");
   document.getElementById(c.id + "-t2").innerHTML = `<table><thead><tr><th>${faixa ? "Faixa" : "Ciclo"}</th>${faixa ? '<th class="t">Grupo</th>' : ""}<th>OVTs</th><th>Examinadas (A)</th><th>Positivas (P)</th><th>Ovos (O)</th><th>IDV</th><th>IPO (%)</th><th>IDO</th><th class="t">Amostra</th></tr></thead><tbody>${linhasTab}</tbody></table>`;
 }
+if (incorporado) document.documentElement.classList.add("incorporado");
 montar();
+if (incorporado) {
+  const painel = document.querySelector("main");
+  const ajustar = new ResizeObserver(() => {
+    window.parent.postMessage(
+      { type: "argos-chart-height", height: painel.offsetHeight },
+      location.origin,
+    );
+  });
+  ajustar.observe(painel);
+}
 </script>
 </body>
 </html>

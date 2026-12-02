@@ -62,6 +62,7 @@ const PUBLIC_FILES = new Set([
   "favicon.svg",
   "ui/workspace.mjs",
   "ui/field-overview.mjs",
+  "ui/historical-charts.mjs",
   "ui/panels.mjs",
   "ui/map.mjs",
   "ui/api.mjs",
