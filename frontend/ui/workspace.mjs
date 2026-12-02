@@ -12,6 +12,7 @@ import {
 import { drawMap, destroyMap } from "./map.mjs";
 import { fieldOverview } from "./field-overview.mjs";
 import { historicalChart } from "./historical-charts.mjs";
+import { historicalFigure } from "./historical-figures.mjs";
 
 const filters = {
   district: "",
@@ -123,7 +124,8 @@ export async function renderWorkspace(view, context) {
           !filters.neighborhood &&
           !filters.cycle &&
           context.user.views.includes("reports")
-            ? historicalChart("c3", filters.district)
+            ? historicalChart("c3", filters.district) +
+              historicalFigure("cycle", { collapsed: true })
             : bars(
                 data.byCycle,
                 "idv",
@@ -143,7 +145,8 @@ export async function renderWorkspace(view, context) {
           '<p><i class="legend-edl"></i> Locais de EDL</p><p>Clique em uma EDL para ver os círculos de 300 e 400 metros e abrir a análise por estação.</p>' +
           "<p>O contorno municipal do IBGE está disponível offline. As ruas online podem ser ativadas no controle de camadas. As posições estimadas são identificadas nos pontos.</p></aside></div>" +
           '<p id="map-status" class="data-note" role="status">Carregando os pontos…</p>' +
-          historicalChart("c1", filters.district),
+          historicalChart("c1", filters.district) +
+          historicalFigure("distance", { collapsed: true }),
       );
       await drawMap("geographic-map", filters, (id) => {
         selectedStation = id;
@@ -160,10 +163,10 @@ export async function renderWorkspace(view, context) {
             filters.district ? data.byNeighborhood : data.byDistrict,
           ) +
           "</section>" +
+          historicalFigure("districts") +
           historicalChart("c2", filters.cycle) +
           historicalChart("c4") +
-          '<section class="chart-panel"><h3>Arquivos da análise</h3><div id="analysis-downloads">Carregando arquivos…</div></section>' +
-          '<details class="chart-panel"><summary>Figuras Python da equipe</summary><div id="python-gallery" class="python-gallery"></div></details>',
+          '<section class="chart-panel"><h3>Arquivos da análise</h3><div id="analysis-downloads">Carregando arquivos…</div></section>',
       );
       const { files } = await api("/api/files");
       if (view !== visibleView) return;
@@ -178,31 +181,14 @@ export async function renderWorkspace(view, context) {
             "</a>",
         )
         .join("");
-      $("#python-gallery").innerHTML = files
-        .filter((name) => name.endsWith(".png"))
-        .map(
-          (name) =>
-            '<figure><img loading="lazy" src="/analysis-files/' +
-            esc(name) +
-            '" alt="' +
-            esc(
-              name
-                .replace("graficos/", "")
-                .replace(".png", "")
-                .replaceAll("_", " "),
-            ) +
-            '"><figcaption>' +
-            esc(name) +
-            "</figcaption></figure>",
-        )
-        .join("");
     }
     if (view === "priority") {
       container.insertAdjacentHTML(
         "beforeend",
         '<p class="data-note">Para planejar novas instalações, considere também a cobertura das EDLs, a população e a qualidade da base.</p>' +
           (historicalConsolidated && !filters.neighborhood && !filters.cycle
-            ? historicalChart("c5", filters.district)
+            ? historicalChart("c5", filters.district) +
+              historicalFigure("ranking", { collapsed: true })
             : bars(
                 data.byNeighborhood,
                 "idv",
@@ -306,7 +292,11 @@ async function station(container, context) {
     historicalChart(
       "c6",
       state.edl.find((row) => row.id === selectedStation)?.district,
-    );
+    ) +
+    '<div class="chart-columns">' +
+    historicalFigure("insideOutside") +
+    historicalFigure("difference") +
+    "</div>";
   async function update() {
     selectedStation = $("#station-select").value;
     selectedRadius = $("#station-radius").value;

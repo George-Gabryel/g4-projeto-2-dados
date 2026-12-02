@@ -9,6 +9,7 @@ import {
 } from "./ui/operations.mjs";
 import { renderWorkspace } from "./ui/workspace.mjs";
 import { destroyMap } from "./ui/map.mjs";
+import { historicalFigure } from "./ui/historical-figures.mjs";
 
 const $ = (selector) => document.querySelector(selector);
 let currentUser;
@@ -53,6 +54,11 @@ function navigate(view) {
   $("#collection-calendar").hidden = !calendar;
   $("#workspace-panel").hidden = !analytic;
   $(".records").hidden = analytic;
+  const labFigure = $("#lab-historical-figure");
+  labFigure.hidden = view !== "reading";
+  if (view === "reading" && !labFigure.hasChildNodes()) {
+    labFigure.innerHTML = historicalFigure("missingResults");
+  }
   $("#catalog-section").hidden = !["ovt", "edl"].includes(view);
   for (const button of document.querySelectorAll(".nav-item")) {
     const selected = button.dataset.view === view;

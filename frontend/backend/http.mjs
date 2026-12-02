@@ -63,6 +63,7 @@ const PUBLIC_FILES = new Set([
   "ui/workspace.mjs",
   "ui/field-overview.mjs",
   "ui/historical-charts.mjs",
+  "ui/historical-figures.mjs",
   "ui/panels.mjs",
   "ui/map.mjs",
   "ui/api.mjs",

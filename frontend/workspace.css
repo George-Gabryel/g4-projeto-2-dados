@@ -361,25 +361,36 @@ td small {
 .download-item:hover {
   background: #123c48;
 }
-.python-gallery {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 20px;
+.historical-figure summary {
+  cursor: pointer;
+  font-weight: 600;
 }
-.python-gallery figure {
+.historical-figure figure {
   margin: 0;
-  min-width: 0;
+  max-width: 1040px;
 }
-.python-gallery img {
+.historical-figure[open] figure {
+  margin-top: 16px;
+}
+.historical-figure img {
+  display: block;
   width: 100%;
   height: auto;
+  border-radius: 6px;
   background: white;
 }
-.python-gallery figcaption {
+.historical-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
   font-size: 0.8rem;
   color: var(--muted);
-  overflow-wrap: anywhere;
+}
+#lab-historical-figure {
+  margin-top: 20px;
 }
 .map-layout {
   display: grid;
@@ -738,9 +749,6 @@ td small {
   }
   .overview-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .python-gallery {
-    grid-template-columns: minmax(0, 1fr);
   }
   .area-heading h2 {
     font-size: 1.4rem;

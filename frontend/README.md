@@ -27,6 +27,7 @@ As permissões são verificadas na API. Contas de demonstração são habilitada
 - runtime/operacional.db armazena usuários, sessões, cadastros, coletas, leituras, manutenção e auditoria. Esse diretório é ignorado pelo Git.
 - ../argos-analise/dados/argos.db é aberto somente para leitura. O catálogo inicial de OVTs e locais de EDL é carregado dele.
 - Os seis gráficos históricos da main estão distribuídos entre Visão geral (ciclos por distrito), Mapa territorial (distância por distrito), Relatórios (distância por ciclo e evolução por bairro), Priorização (ranking) e Análise por EDL (série das instalações). Cada gráfico histórico conserva seus próprios filtros e usa a base consolidada, com contagens estimadas por média. Os arquivos analíticos continuam disponíveis em Relatórios.
+- As figuras Python complementam essas áreas. Visão geral traz a série de IDV de Recife, Mapa mostra o IDV por distância, Relatórios compara distritos, Priorização mostra os extremos do ranking, Análise por EDL compara dentro e fora do raio e Laboratório mostra as leituras históricas sem resultado. Cada figura pode ser aberta no tamanho original e baixada em PNG.
 - A opção Somente contagens observadas exclui as leituras estimadas nos indicadores da aplicação.
 - Leituras novas só entram nos indicadores da Operação atual depois da validação do laboratório.
 - A gestão pode importar em Configurações os registros da versão anterior que estejam no navegador. A importação é transacional e idempotente por identificador.
