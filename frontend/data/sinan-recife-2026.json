@@ -1,0 +1,192 @@
+{
+  "year": 2026,
+  "city": "Recife",
+  "municipalityCode": "261160",
+  "capturedAt": "2026-12-02T03:56:26.700Z",
+  "source": "https://apidadosabertos.saude.gov.br/arboviroses",
+  "diseases": {
+    "dengue": {
+      "through": "2026-11-20",
+      "omittedDates": 0,
+      "months": [
+        {
+          "month": "2026-01",
+          "notified": 321,
+          "confirmed": 273
+        },
+        {
+          "month": "2026-02",
+          "notified": 500,
+          "confirmed": 436
+        },
+        {
+          "month": "2026-03",
+          "notified": 348,
+          "confirmed": 302
+        },
+        {
+          "month": "2026-04",
+          "notified": 443,
+          "confirmed": 373
+        },
+        {
+          "month": "2026-05",
+          "notified": 637,
+          "confirmed": 527
+        },
+        {
+          "month": "2026-06",
+          "notified": 797,
+          "confirmed": 657
+        },
+        {
+          "month": "2026-07",
+          "notified": 947,
+          "confirmed": 740
+        },
+        {
+          "month": "2026-08",
+          "notified": 754,
+          "confirmed": 564
+        },
+        {
+          "month": "2026-09",
+          "notified": 603,
+          "confirmed": 425
+        },
+        {
+          "month": "2026-10",
+          "notified": 706,
+          "confirmed": 476
+        },
+        {
+          "month": "2026-11",
+          "notified": 322,
+          "confirmed": 136
+        }
+      ]
+    },
+    "zika": {
+      "through": "2026-11-04",
+      "omittedDates": 0,
+      "months": [
+        {
+          "month": "2026-01",
+          "notified": 30,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-02",
+          "notified": 78,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-03",
+          "notified": 69,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-04",
+          "notified": 61,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-05",
+          "notified": 92,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-06",
+          "notified": 98,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-07",
+          "notified": 116,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-08",
+          "notified": 75,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-09",
+          "notified": 71,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-10",
+          "notified": 34,
+          "confirmed": 2
+        },
+        {
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 0
+        }
+      ]
+    },
+    "chikungunya": {
+      "through": "2026-11-19",
+      "omittedDates": 0,
+      "months": [
+        {
+          "month": "2026-01",
+          "notified": 112,
+          "confirmed": 28
+        },
+        {
+          "month": "2026-02",
+          "notified": 167,
+          "confirmed": 25
+        },
+        {
+          "month": "2026-03",
+          "notified": 159,
+          "confirmed": 28
+        },
+        {
+          "month": "2026-04",
+          "notified": 191,
+          "confirmed": 39
+        },
+        {
+          "month": "2026-05",
+          "notified": 245,
+          "confirmed": 39
+        },
+        {
+          "month": "2026-06",
+          "notified": 279,
+          "confirmed": 41
+        },
+        {
+          "month": "2026-07",
+          "notified": 298,
+          "confirmed": 54
+        },
+        {
+          "month": "2026-08",
+          "notified": 237,
+          "confirmed": 31
+        },
+        {
+          "month": "2026-09",
+          "notified": 256,
+          "confirmed": 111
+        },
+        {
+          "month": "2026-10",
+          "notified": 174,
+          "confirmed": 77
+        },
+        {
+          "month": "2026-11",
+          "notified": 53,
+          "confirmed": 17
+        }
+      ]
+    }
+  }
+}

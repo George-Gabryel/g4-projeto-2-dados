@@ -7,6 +7,7 @@ import {
   ANALYSIS_ROOT,
   HISTORICAL_DB,
   SINAN_DB,
+  SINAN_SNAPSHOT,
   OPERATIONAL_DB,
 } from "./paths.mjs";
 import {
@@ -275,7 +276,11 @@ export function createApplication(options = {}) {
         return json(
           response,
           200,
-          arbovirusOverview(options.sinanPath || SINAN_DB, history.readings),
+          arbovirusOverview(
+            options.sinanPath || SINAN_DB,
+            options.sinanSnapshotPath || SINAN_SNAPSHOT,
+            history.edls,
+          ),
         );
       }
       if (path === "/api/station" && method === "GET") {

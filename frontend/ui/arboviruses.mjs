@@ -1,4 +1,4 @@
-import { api, escapeHtml as esc, number } from "./api.mjs";
+import { api, displayDate, escapeHtml as esc, number } from "./api.mjs";
 import { cards, heading } from "./panels.mjs";
 import { drawMunicipalMap } from "./map.mjs";
 
@@ -8,13 +8,13 @@ const monthFormat = new Intl.DateTimeFormat("pt-BR", {
 });
 const monthName = (month) =>
   monthFormat.format(new Date(month + "-01T00:00:00Z"));
-const selection = { disease: "dengue", metric: "notified", month: "" };
+const selection = { disease: "dengue", metric: "confirmed", month: "" };
 
-function plotCell(value, max, digits) {
+function plotCell(value, max) {
   if (value === null) return "<td>—</td>";
   return `<td class="arbovirus-value"><div>
     <span class="bar-track" aria-hidden="true"><i style="width:${(100 * value) / max}%"></i></span>
-    <strong>${number(value, digits)}</strong>
+    <strong>${number(value)}</strong>
   </div></td>`;
 }
 
@@ -23,25 +23,25 @@ function monthlyComparison(months, disease, metric, selectedMonth) {
     1,
     ...months.map((row) => row.sinan[disease.id]?.[metric] ?? 0),
   );
-  const idvMax = Math.max(1, ...months.map((row) => row.ovt.idv ?? 0));
+  const edlMax = Math.max(1, ...months.map((row) => row.edl?.stations ?? 0));
   const rows = months
     .map(
-      ({ month, ovt, sinan }) => `
+      ({ month, edl, sinan }) => `
     <tr${selectedMonth === month ? ' class="selected-month"' : ""}>
       <th scope="row">${esc(monthName(month))}</th>
-      ${plotCell(sinan[disease.id]?.[metric] ?? null, countMax, 0)}
-      ${plotCell(ovt.idv, idvMax, 2)}
-      <td>${ovt.examined ? number(ovt.examined) : "—"}</td>
+      ${plotCell(edl?.stations ?? null, edlMax)}
+      ${plotCell(sinan[disease.id]?.[metric] ?? null, countMax)}
+      <td>${number(edl?.sites)}</td>
     </tr>`,
     )
     .join("");
   return `
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparação mensal do Sinan com ovitrampas">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Comparação mensal de EDLs e arboviroses">
       <table class="arbovirus-table"><thead><tr>
         <th scope="col">Mês</th>
-        <th scope="col">${esc(disease.name)} · ${metric === "confirmed" ? "Confirmados" : "Notificações"}</th>
-        <th scope="col">IDV · ovos por leitura</th>
-        <th scope="col">Leituras examinadas</th>
+        <th scope="col">EDLs instaladas</th>
+        <th scope="col">${esc(disease.name)} · ${metric === "confirmed" ? "Casos confirmados" : "Notificações"}</th>
+        <th scope="col">Locais de instalação</th>
       </tr></thead><tbody>${rows}</tbody></table>
     </div>`;
 }
@@ -59,7 +59,7 @@ export async function renderArboviruses(container, context) {
   container.innerHTML =
     heading(
       "Arboviroses",
-      "Compare as notificações do Sinan e as leituras de ovitrampas por mês em Recife.",
+      "Compare as instalações de EDLs com os registros de dengue, zika e chikungunya em Recife.",
     ) +
     `
     <div class="area-filters">
@@ -79,21 +79,25 @@ export async function renderArboviruses(container, context) {
     <p class="data-note" id="arbovirus-status"></p>
     <div id="arbovirus-totals"></div>
     <section class="chart-panel">
+      <h3>Instalações de EDL × arboviroses · ${data.year}</h3>
+      <div id="arbovirus-comparison"></div>
+      <p>${number(data.edlCoverage.undatedSites)} locais de EDL ficaram fora da série por falta de data.
+      A comparação inclui ${number(data.edlCoverage.monthOnlySites)} locais com apenas o mês conhecido.
+      Cada coluna usa sua própria escala e os traços indicam falta de dados.
+      A série descreve o que foi registrado em cada mês. A avaliação de eficácia exige controlar outros fatores, como sazonalidade.</p>
+    </section>
+    <section class="chart-panel">
       <h3>Recife no mapa</h3>
       <div class="arbovirus-map-layout">
         <div class="arbovirus-map" role="region" aria-label="Limite municipal do Recife"></div>
         <aside class="map-explainer">
           <h4>Município de notificação</h4>
           <p id="arbovirus-map-summary" role="status"></p>
+          <p id="arbovirus-edl-summary"></p>
           <p>O recorte disponível para análise é municipal. As notificações podem incluir pessoas que moram fora de Recife.</p>
           <button class="button secondary" type="button" data-view="map">Ver mapa de OVTs e EDLs</button>
         </aside>
       </div>
-    </section>
-    <section class="chart-panel">
-      <h3>Comparação mensal · ${data.year}</h3>
-      <div id="arbovirus-comparison"></div>
-      <p>Sinan por data de notificação e OVT por data de coleta, com contagens observadas de ovos. Cada coluna tem sua própria escala. Os traços indicam meses sem dados no arquivo disponível. A comparação descreve tendências no tempo.</p>
     </section>`;
 
   const find = (selector) => container.querySelector(selector);
@@ -102,11 +106,15 @@ export async function renderArboviruses(container, context) {
   }
   const messages = {
     missing:
-      "O arquivo do pipeline do Sinan ainda não está disponível. As leituras históricas de ovitrampas já aparecem na comparação.",
+      "A fonte do Sinan está indisponível. A série de instalações de EDL segue disponível.",
     unreadable:
       "O arquivo do Sinan está indisponível para leitura. Tente atualizar os dados após a próxima carga.",
     loaded:
-      "Totais do arquivo local do Sinan. A carga é incremental e a cobertura pode variar por doença e mês.",
+      "Fonte: backup do Sinan gerado pelo pipeline. A cobertura pode variar por doença e mês.",
+    snapshot:
+      "Fonte: API de Dados Abertos do Ministério da Saúde. Totais mensais baixados em " +
+      displayDate(data.capturedAt) +
+      ".",
   };
   find("#arbovirus-status").textContent = messages[data.status];
 
@@ -122,21 +130,37 @@ export async function renderArboviruses(container, context) {
       : String(data.year);
     const indicator =
       metric === "confirmed" ? "casos confirmados" : "notificações";
-    find("#arbovirus-totals").innerHTML = cards(
-      data.diseases.map(({ id, name, coverage }) => {
+    const edlMonths = relevantMonths.filter((row) => row.edl !== null);
+    const edlCount = edlMonths.length
+      ? edlMonths.reduce((sum, row) => sum + row.edl.stations, 0)
+      : null;
+    const siteCount = edlMonths.reduce((sum, row) => sum + row.edl.sites, 0);
+    find("#arbovirus-totals").innerHTML = cards([
+      ...data.diseases.map(({ id, name, coverage, through }) => {
         const count = countIn(relevantMonths, id, metric);
         return {
           label: name,
           value: number(count),
           note:
             count !== null
-              ? indicator + " · " + period
+              ? indicator +
+                (selectedMonth
+                  ? " · " + period
+                  : " · até " + displayDate(through))
               : coverage === "missing"
                 ? "Tabela ainda indisponível"
                 : "Sem registros no recorte",
         };
       }),
-    );
+      {
+        label: "EDLs instaladas",
+        value: number(edlCount),
+        note:
+          edlCount === null
+            ? "Período fora da série de instalações"
+            : number(siteCount) + " locais com data · " + period,
+      },
+    ]);
     const total = countIn(relevantMonths, disease.id, metric);
     const mapLabel =
       disease.name +
@@ -147,6 +171,13 @@ export async function renderArboviruses(container, context) {
         ? "sem dados disponíveis"
         : number(total) + " " + indicator);
     find("#arbovirus-map-summary").textContent = mapLabel;
+    find("#arbovirus-edl-summary").textContent =
+      edlCount === null
+        ? "Instalações de EDL indisponíveis neste período."
+        : number(edlCount) +
+          " EDLs instaladas em " +
+          number(siteCount) +
+          " locais no recorte.";
     updateMap?.(mapLabel, total !== null);
     find("#arbovirus-comparison").innerHTML = monthlyComparison(
       data.months,

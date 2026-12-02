@@ -8,5 +8,10 @@ export const HISTORICAL_DB = resolve(ANALYSIS_ROOT, "dados", "argos.db");
 export const SINAN_DB =
   process.env.ARGOS_SINAN_DB ||
   resolve(REPOSITORY_ROOT, "saida", "arboviroses.db");
+export const SINAN_SNAPSHOT = resolve(
+  FRONTEND_ROOT,
+  "data",
+  "sinan-recife-2026.json",
+);
 export const OPERATIONAL_DB =
   process.env.ARGOS_DB || resolve(FRONTEND_ROOT, "runtime", "operacional.db");

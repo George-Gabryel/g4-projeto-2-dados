@@ -1,12 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { DatabaseSync } from "node:sqlite";
 import { createApplication } from "../backend/http.mjs";
 import { HISTORICAL_DB } from "../backend/paths.mjs";
+import { sinanApi } from "../backend/sinan-source.mjs";
 
 const hash = (path) =>
   createHash("sha256").update(readFileSync(path)).digest("hex");
@@ -16,8 +17,14 @@ test("API integrada preserva histórico, autentica perfis e persiste o fluxo cam
   const historyHash = hash(HISTORICAL_DB);
   const dbPath = join(directory, "operacao.db");
   const sinanPath = join(directory, "arboviroses.db");
+  const sinanSnapshotPath = join(directory, "sinan.json");
   const password = "Senha-Local-de-Teste-2026";
-  let app = createApplication({ dbPath, sinanPath, adminPassword: password });
+  let app = createApplication({
+    dbPath,
+    sinanPath,
+    sinanSnapshotPath,
+    adminPassword: password,
+  });
   await new Promise((resolve) => app.server.listen(0, "127.0.0.1", resolve));
   let base = "http://127.0.0.1:" + app.server.address().port;
   const clients = {};
@@ -117,7 +124,7 @@ test("API integrada preserva histórico, autentica perfis e persiste o fluxo cam
       },
     );
     await t.test(
-      "Sinan expõe somente agregados municipais, preserva zero e aceita carga posterior",
+      "Arboviroses usa a cópia pública na falta do SQLite e compara instalações por mês",
       async () => {
         const gestor = { client: clients.gestao };
         const load = () => request("/api/arboviroses", gestor);
@@ -128,11 +135,38 @@ test("API integrada preserva histórico, autentica perfis e persiste o fluxo cam
         );
         const initial = (await load()).data;
         assert.equal(initial.status, "missing");
-        assert.ok(initial.months[1].ovt.idv > 0);
-        assert.equal(
-          initial.months.reduce((sum, row) => sum + row.ovt.examined, 0),
-          29462,
+        assert.deepEqual(initial.months[0].edl, { stations: 92, sites: 42 });
+        assert.deepEqual(initial.months[1].edl, { stations: 0, sites: 0 });
+        assert.deepEqual(initial.months[2].edl, { stations: 89, sites: 45 });
+        assert.equal(initial.months[8].edl, null);
+        assert.equal(initial.edlCoverage.undatedSites, 176);
+        assert.equal(initial.edlCoverage.monthOnlySites, 22);
+
+        writeFileSync(
+          sinanSnapshotPath,
+          JSON.stringify({
+            source: sinanApi,
+            city: "Recife",
+            year: 2026,
+            capturedAt: "2026-12-02T03:00:00Z",
+            diseases: {
+              dengue: {
+                through: "2026-02-06",
+                months: [{ month: "2026-02", notified: 11, confirmed: 7 }],
+              },
+              zika: { through: null, months: [] },
+              chikungunya: { through: null, months: [] },
+            },
+          }),
         );
+        const snapshot = (await load()).data;
+        assert.equal(snapshot.status, "snapshot");
+        assert.equal(snapshot.diseases[0].through, "2026-02-06");
+        assert.deepEqual(snapshot.months[1].sinan.dengue, {
+          notified: 11,
+          confirmed: 7,
+        });
+        assert.equal(snapshot.months[11].sinan.dengue, null);
 
         const db = new DatabaseSync(sinanPath);
         db.exec(`

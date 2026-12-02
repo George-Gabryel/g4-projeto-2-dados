@@ -402,9 +402,6 @@ td small {
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
   gap: 16px;
 }
-#arbovirus-totals .overview-cards {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
 .arbovirus-map {
   height: 380px;
   background: #0e2a3b;
@@ -427,7 +424,7 @@ td small {
   gap: 10px;
   align-items: center;
 }
-.arbovirus-value:nth-child(2) .bar-track i {
+.arbovirus-value:nth-child(3) .bar-track i {
   background: #69a9f5;
 }
 @media (max-width: 760px) {
@@ -436,11 +433,6 @@ td small {
   }
   .arbovirus-map {
     height: 300px;
-  }
-}
-@media (max-width: 520px) {
-  #arbovirus-totals .overview-cards {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 #geographic-map {
