@@ -1,13 +1,17 @@
 {
   "name": "argos-operacional",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node server.mjs",
-    "test": "node --test"
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test",
+    "sinan:atualizar": "node scripts/refresh-sinan.mjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "leaflet": "^1.9.4"
   }
 }

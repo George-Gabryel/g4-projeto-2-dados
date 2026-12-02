@@ -1,0 +1,7455 @@
+{
+  "year": 2026,
+  "city": "Recife",
+  "municipalityCode": "261160",
+  "capturedAt": "2026-12-02T04:08:45.275Z",
+  "source": "https://apidadosabertos.saude.gov.br/arboviroses",
+  "coordinateSource": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos",
+  "facilities": {
+    "2352516": {
+      "name": "HOSPITAL JAYME DA FONTE",
+      "latitude": -8.050232,
+      "longitude": -34.90053355693817
+    },
+    "2355906": {
+      "name": "HOSPITAL ESPERANCA S A",
+      "latitude": -8.06705915594619,
+      "longitude": -34.89491620371545
+    },
+    "2427427": {
+      "name": "HOSPITAL BARAO DE LUCENA",
+      "latitude": -8.038514,
+      "longitude": -34.93884
+    },
+    "2517132": {
+      "name": "HOSPITAL SANTA JOANA",
+      "latitude": -8.0522649,
+      "longitude": -34.8981126
+    },
+    "2517140": {
+      "name": "HOSPITAL MEMORIAL SAO JOSE",
+      "latitude": -8.05960142763776,
+      "longitude": -34.897427558898926
+    },
+    "2711613": {
+      "name": "CENTRO UNIVERSITARIO INTEGRADO DE SAUDE AMAURY DE MEDEIROS",
+      "latitude": -8.037593,
+      "longitude": -34.88826
+    },
+    "2711923": {
+      "name": "HOSPITAL DOS SERVIDORES DO ESTADO PERNAMBUCO HSE",
+      "latitude": -8.047809876022056,
+      "longitude": -34.89637613296509
+    },
+    "2711974": {
+      "name": "HOSPITAL GERAL DE AREIAS",
+      "latitude": -8.10251,
+      "longitude": -34.9279434
+    },
+    "2752743": {
+      "name": "FGH",
+      "latitude": -8.06721735,
+      "longitude": -34.89056509264155
+    },
+    "2752808": {
+      "name": "HOSPITAL EVANGELICO DE PERNAMBUCO",
+      "latitude": -8.0397853,
+      "longitude": -34.9083616
+    },
+    "2752824": {
+      "name": "US 289 USF MAIS JOSUE DE CASTRO",
+      "latitude": -8.1105621,
+      "longitude": -34.9529936
+    },
+    "2777460": {
+      "name": "HOSPITAL SANTO AMARO",
+      "latitude": -8.041973,
+      "longitude": -34.873632
+    },
+    "2802783": {
+      "name": "HOSPITAL GETULIO VARGAS",
+      "latitude": -8.049008,
+      "longitude": -34.92233723402023
+    },
+    "3007995": {
+      "name": "US 292 USF VILA DO IPSEP",
+      "latitude": -8.1088892,
+      "longitude": -34.9229964
+    },
+    "3021289": {
+      "name": "CENTRO HOSPITALAR ALBERT SABIN SA",
+      "latitude": -8.06572855,
+      "longitude": -34.89514054386349
+    },
+    "3153479": {
+      "name": "US 299 USF MAIS JORDAO BAIXO",
+      "latitude": -8.1301639,
+      "longitude": -34.9378252
+    },
+    "3153487": {
+      "name": "US 295 USF COSME E DAMIAO",
+      "latitude": -8.054,
+      "longitude": -34.883
+    },
+    "3371336": {
+      "name": "US 324 USF MAIS ALCIDES CODECEIRA ALTO JOSE BONIFACIO",
+      "latitude": -8.056,
+      "longitude": -34.881
+    },
+    "3374599": {
+      "name": "HOSPITAL SAO MARCOS",
+      "latitude": -8.06240850991355,
+      "longitude": -34.89953577518463
+    },
+    "3470253": {
+      "name": "US 312 USF MAIS VILA DO SESI",
+      "latitude": -8.1094816,
+      "longitude": -34.9393114
+    },
+    "3546020": {
+      "name": "HOSPITAL JORGE DE MEDEIROS LTDA",
+      "latitude": -8.035938305147813,
+      "longitude": -34.895426630973816
+    },
+    "3562638": {
+      "name": "US 315 USF MAIS DR ALDENIR FERRAZ UR03",
+      "latitude": -8.11251675,
+      "longitude": -34.9497000441699
+    },
+    "4426150": {
+      "name": "US 307 USF MAIS DR GUILHERME ROBALINHO",
+      "latitude": -8.0394261,
+      "longitude": -34.9507304
+    },
+    "4841654": {
+      "name": "AT HOSP MEMORIAL STAR RECIFE PE",
+      "latitude": -8.059533,
+      "longitude": -34.8942343
+    },
+    "4960637": {
+      "name": "NEOH MEMORIAL STAR",
+      "latitude": -8.0603145,
+      "longitude": -34.896375750000004
+    },
+    "5139155": {
+      "name": "US 336 USF MAIS UNIAO DAS VILAS",
+      "latitude": -8.06272365,
+      "longitude": -34.8880256
+    },
+    "5320380": {
+      "name": "US 337 USF SITIO WANDERLEY",
+      "latitude": -8.051,
+      "longitude": -34.881
+    },
+    "5342074": {
+      "name": "US 338 USF MAIS JARDIM SAO PAULO",
+      "latitude": -8.075799799999999,
+      "longitude": -34.945753833806265
+    },
+    "5392136": {
+      "name": "US 342 USF MAIS DJALMA HOLANDA CAVALCANTE",
+      "latitude": -8.052,
+      "longitude": -34.882
+    },
+    "5396670": {
+      "name": "HOSPITAL NAVAL DO RECIFE",
+      "latitude": -8.04610165,
+      "longitude": -34.8751230429973
+    },
+    "5540739": {
+      "name": "HOSPITAL UNIMED RECIFE I",
+      "latitude": -8.060636,
+      "longitude": -34.89487946033478
+    },
+    "5601037": {
+      "name": "US 344 USF MAIS JIQUIA",
+      "latitude": -8.0876501,
+      "longitude": -34.9267083
+    },
+    "5601053": {
+      "name": "US 345 USF MAIS PLANETA DOS MACACOS I",
+      "latitude": -8.05432,
+      "longitude": -34.88122
+    },
+    "5628008": {
+      "name": "HOSPITAL ARIANO SUASSUNA HAPVIDA",
+      "latitude": -8.0493124,
+      "longitude": -34.8936174
+    },
+    "5686423": {
+      "name": "HOSPITAL PORTUGUES",
+      "latitude": -8.03908,
+      "longitude": -34.87613
+    },
+    "5952301": {
+      "name": "SVO RECIFE",
+      "latitude": -8.045392,
+      "longitude": -34.9442429
+    },
+    "6051170": {
+      "name": "A G MEDICOS ASSOCIADOS LTDA",
+      "latitude": -8.054433,
+      "longitude": -34.881343
+    },
+    "6334067": {
+      "name": "US 350 USF CORREGO DO EUCALIPTO",
+      "latitude": -8.0066925,
+      "longitude": -34.9299141
+    },
+    "6362494": {
+      "name": "US 351 USF PAZ E AMOR",
+      "latitude": -8.0546,
+      "longitude": -34.881
+    },
+    "6468918": {
+      "name": "US 141 SECRETARIA MUNICIPAL DE SAUDE DO RECIFE",
+      "latitude": -8.054059500000001,
+      "longitude": -34.87250461982359
+    },
+    "6471188": {
+      "name": "SECRETARIA DE SAUDE DO ESTADO DE PERNAMBUCO",
+      "latitude": -8.049324,
+      "longitude": -34.8765103
+    },
+    "6472982": {
+      "name": "US 132 DISTRITO SANITARIO II RECIFE",
+      "latitude": -8.0627124578,
+      "longitude": -34.882356589
+    },
+    "6475345": {
+      "name": "US 135 DISTRITO SANITARIO V RECIFE",
+      "latitude": -8.0821568,
+      "longitude": -34.9095206786712
+    },
+    "6481876": {
+      "name": "UPA IMBIRIBEIRA",
+      "latitude": -8.120675459129213,
+      "longitude": -34.91397142410278
+    },
+    "6488315": {
+      "name": "UPA CAXANGA",
+      "latitude": -8.02975007791055,
+      "longitude": -34.95782017707825
+    },
+    "6503640": {
+      "name": "US 134 DISTRITO SANITARIO IV RECIFE",
+      "latitude": -8.1062825,
+      "longitude": -34.9497943
+    },
+    "6508510": {
+      "name": "US 136 DISTRITO SANITARIO VI RECIFE",
+      "latitude": -8.093971,
+      "longitude": -34.9101087
+    },
+    "6508561": {
+      "name": "US 131 DISTRITO SANITARIO I RECIFE",
+      "latitude": -8.05987,
+      "longitude": -34.8964
+    },
+    "6530389": {
+      "name": "UPA TORROES",
+      "latitude": -8.062905125090547,
+      "longitude": -34.93419259786606
+    },
+    "6703437": {
+      "name": "UPA NOVA DESCOBERTA",
+      "latitude": -8.001964,
+      "longitude": -34.91978
+    },
+    "6726852": {
+      "name": "UPA IBURA",
+      "latitude": -8.128676003860656,
+      "longitude": -34.94944095611572
+    },
+    "6892442": {
+      "name": "PRONTO CLINICA OFTALMOLOGICA DO NORDESTE LTDA",
+      "latitude": -8.0551321,
+      "longitude": -34.8915901922771
+    },
+    "6916279": {
+      "name": "CIATOX CENTRO DE INFORMACAO E ASSISTENCIA TOXICOLOGICA",
+      "latitude": -8.054364321424362,
+      "longitude": -34.89211678504944
+    },
+    "6962831": {
+      "name": "HOSPITAL UNIMED RECIFE III",
+      "latitude": -8.064562,
+      "longitude": -34.891666
+    },
+    "7415788": {
+      "name": "US 394 USF MAIS DR MOACYR ANDRE GOMES",
+      "latitude": -8.06272221,
+      "longitude": -34.8825639
+    },
+    "7524501": {
+      "name": "US 395 USF MAIS DRA FERNANDA WANDERLEY",
+      "latitude": -8.06278969,
+      "longitude": -34.8882356
+    },
+    "7563736": {
+      "name": "US 397 USF MAIS ACS MARIA RITA DA SILVA",
+      "latitude": -8.0171739,
+      "longitude": -34.91326
+    },
+    "7775504": {
+      "name": "US 139 DISTRITO SANITARIO VII RECIFE",
+      "latitude": -8.052356,
+      "longitude": -34.883256
+    },
+    "7845367": {
+      "name": "US 400 USF MAIS DOM HELDER CAMARA",
+      "latitude": -8.0032562,
+      "longitude": -34.9208341
+    },
+    "7890370": {
+      "name": "US 140 DISTRITO SANITARIO VIII RECIFE",
+      "latitude": -8.136359,
+      "longitude": -34.936934
+    },
+    "7944217": {
+      "name": "CASSI",
+      "latitude": -8.1230465,
+      "longitude": -34.9024214
+    },
+    "7946651": {
+      "name": "US 401 USF MAIS GOVERNADOR EDUARDO CAMPOS",
+      "latitude": -8.0546,
+      "longitude": -34.88133
+    },
+    "8097283": {
+      "name": "US 420 HOSPITAL DA CRIANCA DO RECIFE",
+      "latitude": -8.0975253,
+      "longitude": -34.9289936
+    },
+    "8504539": {
+      "name": "AURORA 21 FONOAUDIOLOGIA LTDA",
+      "latitude": -8.063839928475357,
+      "longitude": -34.8726224899292
+    },
+    "9069569": {
+      "name": "US 409 USF MAIS SANTA LUZIA EMOCY KRAUSE",
+      "latitude": -8.062356,
+      "longitude": -34.8882356
+    },
+    "9069747": {
+      "name": "HOSPITAL VASCO LUCENA",
+      "latitude": -8.0593453,
+      "longitude": -34.88916145
+    },
+    "9109897": {
+      "name": "HOSPITAL ILHA DO LEITE",
+      "latitude": -8.0638725,
+      "longitude": -34.89515950592181
+    },
+    "9115277": {
+      "name": "HAPCLINICA RECIFE",
+      "latitude": -8.0454336,
+      "longitude": -34.8950628
+    },
+    "9145133": {
+      "name": "PRONTO ATENDIMENTO DERBY",
+      "latitude": -8.057869896976536,
+      "longitude": -34.89712715148926
+    },
+    "9384324": {
+      "name": "US 404 USF MAIS SANTO AMARO III",
+      "latitude": -8.043677500000001,
+      "longitude": -34.883487715527636
+    },
+    "9624864": {
+      "name": "HOSPITAL GERAL MATERNO INFANTIL HGMI",
+      "latitude": -8.0599974,
+      "longitude": -34.8944911
+    },
+    "9643486": {
+      "name": "PRONTO ATENDIMENTO CAXANGA",
+      "latitude": -8.041212014815715,
+      "longitude": -34.94358925767104
+    },
+    "9671013": {
+      "name": "ASHOPE",
+      "latitude": -8.0516552,
+      "longitude": -34.9070864
+    },
+    "9768904": {
+      "name": "MAXCLINICAS ILHA DO LEITE",
+      "latitude": -8.0652323,
+      "longitude": -34.8948317
+    },
+    "0000396": {
+      "name": "HOSPITAL DAS CLINICAS",
+      "latitude": -8.04750180385578,
+      "longitude": -34.946136474609375
+    },
+    "0000418": {
+      "name": "HOSPITAL AGAMENON MAGALHAES",
+      "latitude": -8.030155,
+      "longitude": -34.90701109170914
+    },
+    "0000426": {
+      "name": "HOSPITAL OTAVIO DE FREITAS",
+      "latitude": -8.087400508649779,
+      "longitude": -34.96220827102661
+    },
+    "0000434": {
+      "name": "IMIP",
+      "latitude": -8.066803665829326,
+      "longitude": -34.89079713821411
+    },
+    "0000477": {
+      "name": "HOSPITAL OSWALDO CRUZ",
+      "latitude": -8.047589445099332,
+      "longitude": -34.8876616358757
+    },
+    "0000531": {
+      "name": "US 159 POLICLINICA AGAMENON MAGALHAES",
+      "latitude": -8.0807531,
+      "longitude": -34.9063223
+    },
+    "0000566": {
+      "name": "HOSPITAL MARIA LUCINDA",
+      "latitude": -8.053833170965348,
+      "longitude": -34.88126993179321
+    },
+    "0000604": {
+      "name": "US 169 POLICLINICA AMAURY COUTINHO",
+      "latitude": -8.0163644,
+      "longitude": -34.8825373
+    },
+    "0000647": {
+      "name": "US 144 POLICLINICA CLEMENTINO FRAGA",
+      "latitude": -8.019411850000001,
+      "longitude": -34.919800228028
+    },
+    "0000655": {
+      "name": "HOSPITAL DA RESTAURACAO",
+      "latitude": -8.05350385733086,
+      "longitude": -34.89777624607086
+    },
+    "0000671": {
+      "name": "US 153 POLICLINICA E MATERNIDADE ARNALDO MARQUES",
+      "latitude": -8.109099,
+      "longitude": -34.9354
+    },
+    "0000701": {
+      "name": "US 165 MATERNIDADE BANDEIRA FILHO",
+      "latitude": -8.07912,
+      "longitude": -34.9105
+    },
+    "0000779": {
+      "name": "US 143 LABORATORIO MUNICIPAL DO RECIFE",
+      "latitude": -8.0485786,
+      "longitude": -34.8888724
+    },
+    "0000817": {
+      "name": "US 149 USF MAIS OLINTO OLIVEIRA",
+      "latitude": -8.03067755,
+      "longitude": -34.955803291596496
+    },
+    "0000833": {
+      "name": "US 137 USF MAIS PROF DJAIR BRINDEIRO",
+      "latitude": -8.1402156,
+      "longitude": -34.9107984
+    },
+    "0000868": {
+      "name": "US 142 USF MAIS BIDU KRAUSE",
+      "latitude": -8.0795481,
+      "longitude": -34.9706534
+    },
+    "0000930": {
+      "name": "US 164 CENTRO DE REIDRATACAO E URG PED M CRAVO GAMA",
+      "latitude": -8.0627687,
+      "longitude": -34.887867
+    },
+    "0000957": {
+      "name": "US 174 USF MAIS SITIO GRANDE",
+      "latitude": -8.1025816,
+      "longitude": -34.9119688
+    },
+    "0000965": {
+      "name": "US 177 USF CHICO MENDES",
+      "latitude": -8.1235427,
+      "longitude": -34.9539793
+    },
+    "0000981": {
+      "name": "HOSPITAL CORREIA PICANCO",
+      "latitude": -8.033811,
+      "longitude": -34.904742
+    },
+    "0001058": {
+      "name": "US 121 USF MAIS PROFESSOR BRUNO MAIA",
+      "latitude": -8.0003547,
+      "longitude": -34.924593
+    },
+    "0001082": {
+      "name": "US 104 USF PROFESSOR SEBASTIAO IVO RABELO",
+      "latitude": -8.1196345,
+      "longitude": -34.947237
+    },
+    "0001090": {
+      "name": "US 126 CS VER ROMILDO GOMES",
+      "latitude": -8.1163765,
+      "longitude": -34.9119753
+    },
+    "0001112": {
+      "name": "US 186 USF MAIS JARDIM UCHOA",
+      "latitude": -8.0545,
+      "longitude": -34.881
+    },
+    "0001120": {
+      "name": "HOSPITAL PORTUGUES",
+      "latitude": -8.063816693669658,
+      "longitude": -34.898189306259155
+    },
+    "0001163": {
+      "name": "US 109 USF MAIS FRANCISCO PIGNATARI",
+      "latitude": -8.062702365,
+      "longitude": -34.8800236
+    },
+    "0001236": {
+      "name": "US 152 CS INA ROSA BORGES",
+      "latitude": -8.0152924,
+      "longitude": -34.9220422
+    },
+    "0001244": {
+      "name": "US 175 USF DR DIOGENES CAVALCANTI",
+      "latitude": -8.0005081,
+      "longitude": -34.9322611
+    },
+    "0001252": {
+      "name": "US 218 USF MAIS COQUE DR BERILO PERNAMBUCANO",
+      "latitude": -8.0714977,
+      "longitude": -34.899805688628206
+    },
+    "0001392": {
+      "name": "US 148 USF MAIS DOM MIGUEL DE LIMA VALVERDE",
+      "latitude": -8.1331352,
+      "longitude": -34.9047626
+    },
+    "0001414": {
+      "name": "US 117 USF MAIS GASPAR REGUEIRA COSTA",
+      "latitude": -8.0888796,
+      "longitude": -34.9379383
+    },
+    "0001503": {
+      "name": "US 179 USF MAIS ALTO DO CEU",
+      "latitude": -8.0097,
+      "longitude": -34.8915
+    },
+    "0001511": {
+      "name": "US 184 USF VILA UNIAO",
+      "latitude": -8.0305654,
+      "longitude": -34.9333551
+    },
+    "0001546": {
+      "name": "HOSPITAL PSIQUIATRICO ULYSSES PERNAMBUCANO",
+      "latitude": -8.03385,
+      "longitude": -34.902166
+    },
+    "0002046": {
+      "name": "US 168 CTA CENTRO DE TESTAGEM E ACONSELHAMENTO",
+      "latitude": -8.062373985841155,
+      "longitude": -34.890174865722656
+    },
+    "0002097": {
+      "name": "US 183 USF SITIO DOS MACACOS",
+      "latitude": -7.9942,
+      "longitude": -34.9395
+    },
+    "0020516": {
+      "name": "US 167 POLICLINICA E MATERNIDADE PROFESSOR BARROS LIMA",
+      "latitude": -8.0198029,
+      "longitude": -34.926056
+    },
+    "0020567": {
+      "name": "US 182 USF MAIS PADRE JOSE EDWALDO GOMES",
+      "latitude": -8.034583808537471,
+      "longitude": -34.91952896118164
+    },
+    "0022195": {
+      "name": "US 240 USF COELHOS I",
+      "latitude": -8.0687489,
+      "longitude": -34.8900401
+    },
+    "0022209": {
+      "name": "US 241 USF MAIS COELHOS",
+      "latitude": -8.0629335,
+      "longitude": -34.8944797
+    },
+    "0022217": {
+      "name": "US 242 USF SANTO AMARO I SITIO DO CEU",
+      "latitude": -8.04151825,
+      "longitude": -34.88041165372186
+    },
+    "0022225": {
+      "name": "US 243 USF MAIS SANTO AMARO II",
+      "latitude": -8.045643349999999,
+      "longitude": -34.87820626622124
+    },
+    "0022276": {
+      "name": "US 231 USF MAIS CORREGO DA BICA",
+      "latitude": -7.9888217,
+      "longitude": -34.9301156
+    },
+    "0022292": {
+      "name": "US 251 USF TEREZA RAMOS GUABIRABA",
+      "latitude": -8.013166226569533,
+      "longitude": -34.91261959075928
+    },
+    "0022314": {
+      "name": "US 248 USF BARREIRAS",
+      "latitude": -8.0246469,
+      "longitude": -34.9632449
+    },
+    "0022403": {
+      "name": "US 238 USF MAIS IRAQUE",
+      "latitude": -8.0907022,
+      "longitude": -34.9278469
+    },
+    "0022454": {
+      "name": "US 228 USF MAIS DES JOSE MANOEL DE FREITAS UR04 05",
+      "latitude": -8.13187885,
+      "longitude": -34.948274972987846
+    },
+    "0024538": {
+      "name": "US 255 USF MAIS VILA ARRAES",
+      "latitude": -8.0470788,
+      "longitude": -34.9594314
+    },
+    "0026336": {
+      "name": "US 265 USF MANGUEIRA I",
+      "latitude": -8.05458,
+      "longitude": -34.881
+    },
+    "0026344": {
+      "name": "US 266 USF MANGUEIRA II",
+      "latitude": -8.07539045,
+      "longitude": -34.9205937351456
+    },
+    "0026379": {
+      "name": "US 269 USF MAIS BEIRA DO RIO",
+      "latitude": -8.1232185,
+      "longitude": -34.9089002
+    },
+    "0028045": {
+      "name": "US 257 USF MAIS GILBERTO FREYRE BOLA NA REDE",
+      "latitude": -7.962691,
+      "longitude": -34.9237455
+    },
+    "0028096": {
+      "name": "US 274 USF TIA REGINA",
+      "latitude": -8.0139563,
+      "longitude": -34.900147226911166
+    },
+    "0028665": {
+      "name": "US 278 USF NOSSA SRA DO PILAR BAIRRO DO RECIFE",
+      "latitude": -8.063478754696462,
+      "longitude": -34.884681701660156
+    },
+    "0029041": {
+      "name": "US 281 USF MAIS VILA DOS MILAGRES",
+      "latitude": -8.1131637,
+      "longitude": -34.9461135
+    },
+    "0029114": {
+      "name": "US 284 USF MAIS VILA SAO MIGUEL MARROM GLACE",
+      "latitude": -8.0820558,
+      "longitude": -34.9096687
+    },
+    "0113956": {
+      "name": "HOSPITAL MILITAR DE AREA DE RECIFE",
+      "latitude": -8.0576206,
+      "longitude": -34.8848645
+    },
+    "0113964": {
+      "name": "CENTRO MEDICO HOSPITALAR",
+      "latitude": -8.059875,
+      "longitude": -34.893655
+    },
+    "0134252": {
+      "name": "HOSPITAL NOSSA SENHORA DAS GRACAS",
+      "latitude": -8.1313758,
+      "longitude": -34.9030027
+    },
+    "0265500": {
+      "name": "US 111 HOSPITAL EDUARDO CAMPOS DA PESSOA IDOSA DO RECIFE",
+      "latitude": -8.100162749999999,
+      "longitude": -34.9256068367588
+    },
+    "0509248": {
+      "name": "ASSOCIACAO FCA SAUDE",
+      "latitude": -8.050200083146681,
+      "longitude": -34.89376902580261
+    },
+    "0724130": {
+      "name": "AMANDA ALCANTARA FISIOTERAPIA LTDA",
+      "latitude": -8.08678969,
+      "longitude": -34.895899
+    },
+    "0889490": {
+      "name": "HOSPITAL MANDACARU",
+      "latitude": -8.0406524492753,
+      "longitude": -34.8826003074646
+    },
+    "0895490": {
+      "name": "HOSPITAL UNIMED RECIFE IV",
+      "latitude": -8.064052,
+      "longitude": -34.8929994
+    }
+  },
+  "diseases": {
+    "dengue": {
+      "through": "2026-11-20",
+      "omittedDates": 0,
+      "byFacility": [
+        {
+          "code": "0000337",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000337",
+          "month": "2026-09",
+          "notified": 7,
+          "confirmed": 7
+        },
+        {
+          "code": "0000337",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000396",
+          "month": "2026-04",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000396",
+          "month": "2026-05",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "0000396",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "0000396",
+          "month": "2026-08",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "0000396",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000418",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-03",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "0000418",
+          "month": "2026-04",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "0000418",
+          "month": "2026-05",
+          "notified": 7,
+          "confirmed": 6
+        },
+        {
+          "code": "0000418",
+          "month": "2026-06",
+          "notified": 14,
+          "confirmed": 13
+        },
+        {
+          "code": "0000418",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "0000418",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000418",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000418",
+          "month": "2026-10",
+          "notified": 11,
+          "confirmed": 11
+        },
+        {
+          "code": "0000418",
+          "month": "2026-11",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "0000426",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000426",
+          "month": "2026-02",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "0000426",
+          "month": "2026-03",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "0000426",
+          "month": "2026-04",
+          "notified": 6,
+          "confirmed": 4
+        },
+        {
+          "code": "0000426",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000426",
+          "month": "2026-06",
+          "notified": 7,
+          "confirmed": 6
+        },
+        {
+          "code": "0000426",
+          "month": "2026-07",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000426",
+          "month": "2026-08",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "0000426",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "0000426",
+          "month": "2026-10",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "0000426",
+          "month": "2026-11",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "0000434",
+          "month": "2026-01",
+          "notified": 11,
+          "confirmed": 9
+        },
+        {
+          "code": "0000434",
+          "month": "2026-02",
+          "notified": 6,
+          "confirmed": 5
+        },
+        {
+          "code": "0000434",
+          "month": "2026-03",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "0000434",
+          "month": "2026-04",
+          "notified": 7,
+          "confirmed": 6
+        },
+        {
+          "code": "0000434",
+          "month": "2026-05",
+          "notified": 12,
+          "confirmed": 10
+        },
+        {
+          "code": "0000434",
+          "month": "2026-06",
+          "notified": 17,
+          "confirmed": 12
+        },
+        {
+          "code": "0000434",
+          "month": "2026-07",
+          "notified": 47,
+          "confirmed": 31
+        },
+        {
+          "code": "0000434",
+          "month": "2026-08",
+          "notified": 18,
+          "confirmed": 9
+        },
+        {
+          "code": "0000434",
+          "month": "2026-09",
+          "notified": 6,
+          "confirmed": 3
+        },
+        {
+          "code": "0000434",
+          "month": "2026-10",
+          "notified": 7,
+          "confirmed": 4
+        },
+        {
+          "code": "0000434",
+          "month": "2026-11",
+          "notified": 16,
+          "confirmed": 4
+        },
+        {
+          "code": "0000477",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000477",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000477",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000477",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000477",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "0000477",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "0000477",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000477",
+          "month": "2026-09",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "0000477",
+          "month": "2026-10",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "0000477",
+          "month": "2026-11",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0000531",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000531",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000531",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000531",
+          "month": "2026-06",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "0000531",
+          "month": "2026-07",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "0000531",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "0000531",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000531",
+          "month": "2026-10",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "0000531",
+          "month": "2026-11",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "0000566",
+          "month": "2026-01",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "0000566",
+          "month": "2026-02",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "0000566",
+          "month": "2026-03",
+          "notified": 8,
+          "confirmed": 8
+        },
+        {
+          "code": "0000566",
+          "month": "2026-04",
+          "notified": 13,
+          "confirmed": 7
+        },
+        {
+          "code": "0000566",
+          "month": "2026-05",
+          "notified": 12,
+          "confirmed": 10
+        },
+        {
+          "code": "0000566",
+          "month": "2026-06",
+          "notified": 36,
+          "confirmed": 32
+        },
+        {
+          "code": "0000566",
+          "month": "2026-07",
+          "notified": 39,
+          "confirmed": 30
+        },
+        {
+          "code": "0000566",
+          "month": "2026-08",
+          "notified": 29,
+          "confirmed": 26
+        },
+        {
+          "code": "0000566",
+          "month": "2026-09",
+          "notified": 31,
+          "confirmed": 27
+        },
+        {
+          "code": "0000566",
+          "month": "2026-10",
+          "notified": 33,
+          "confirmed": 19
+        },
+        {
+          "code": "0000566",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-01",
+          "notified": 23,
+          "confirmed": 23
+        },
+        {
+          "code": "0000604",
+          "month": "2026-02",
+          "notified": 19,
+          "confirmed": 19
+        },
+        {
+          "code": "0000604",
+          "month": "2026-03",
+          "notified": 20,
+          "confirmed": 20
+        },
+        {
+          "code": "0000604",
+          "month": "2026-04",
+          "notified": 10,
+          "confirmed": 10
+        },
+        {
+          "code": "0000604",
+          "month": "2026-05",
+          "notified": 24,
+          "confirmed": 24
+        },
+        {
+          "code": "0000604",
+          "month": "2026-06",
+          "notified": 33,
+          "confirmed": 33
+        },
+        {
+          "code": "0000604",
+          "month": "2026-07",
+          "notified": 39,
+          "confirmed": 38
+        },
+        {
+          "code": "0000604",
+          "month": "2026-08",
+          "notified": 28,
+          "confirmed": 28
+        },
+        {
+          "code": "0000604",
+          "month": "2026-09",
+          "notified": 26,
+          "confirmed": 26
+        },
+        {
+          "code": "0000604",
+          "month": "2026-10",
+          "notified": 57,
+          "confirmed": 56
+        },
+        {
+          "code": "0000604",
+          "month": "2026-11",
+          "notified": 29,
+          "confirmed": 27
+        },
+        {
+          "code": "0000647",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000655",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000655",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000655",
+          "month": "2026-03",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "0000655",
+          "month": "2026-04",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "0000655",
+          "month": "2026-05",
+          "notified": 5,
+          "confirmed": 2
+        },
+        {
+          "code": "0000655",
+          "month": "2026-06",
+          "notified": 10,
+          "confirmed": 5
+        },
+        {
+          "code": "0000655",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "0000655",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000655",
+          "month": "2026-11",
+          "notified": 4,
+          "confirmed": 1
+        },
+        {
+          "code": "0000671",
+          "month": "2026-01",
+          "notified": 12,
+          "confirmed": 12
+        },
+        {
+          "code": "0000671",
+          "month": "2026-02",
+          "notified": 30,
+          "confirmed": 29
+        },
+        {
+          "code": "0000671",
+          "month": "2026-03",
+          "notified": 25,
+          "confirmed": 25
+        },
+        {
+          "code": "0000671",
+          "month": "2026-04",
+          "notified": 33,
+          "confirmed": 33
+        },
+        {
+          "code": "0000671",
+          "month": "2026-05",
+          "notified": 45,
+          "confirmed": 44
+        },
+        {
+          "code": "0000671",
+          "month": "2026-06",
+          "notified": 60,
+          "confirmed": 49
+        },
+        {
+          "code": "0000671",
+          "month": "2026-07",
+          "notified": 50,
+          "confirmed": 42
+        },
+        {
+          "code": "0000671",
+          "month": "2026-08",
+          "notified": 74,
+          "confirmed": 61
+        },
+        {
+          "code": "0000671",
+          "month": "2026-09",
+          "notified": 47,
+          "confirmed": 41
+        },
+        {
+          "code": "0000671",
+          "month": "2026-10",
+          "notified": 35,
+          "confirmed": 27
+        },
+        {
+          "code": "0000671",
+          "month": "2026-11",
+          "notified": 29,
+          "confirmed": 18
+        },
+        {
+          "code": "0000701",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000833",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000930",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000930",
+          "month": "2026-02",
+          "notified": 7,
+          "confirmed": 7
+        },
+        {
+          "code": "0000930",
+          "month": "2026-03",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "0000930",
+          "month": "2026-04",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "0000930",
+          "month": "2026-05",
+          "notified": 6,
+          "confirmed": 5
+        },
+        {
+          "code": "0000930",
+          "month": "2026-06",
+          "notified": 17,
+          "confirmed": 14
+        },
+        {
+          "code": "0000930",
+          "month": "2026-07",
+          "notified": 22,
+          "confirmed": 20
+        },
+        {
+          "code": "0000930",
+          "month": "2026-08",
+          "notified": 24,
+          "confirmed": 18
+        },
+        {
+          "code": "0000930",
+          "month": "2026-09",
+          "notified": 19,
+          "confirmed": 14
+        },
+        {
+          "code": "0000930",
+          "month": "2026-10",
+          "notified": 14,
+          "confirmed": 9
+        },
+        {
+          "code": "0000930",
+          "month": "2026-11",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "0000957",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000965",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000981",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000981",
+          "month": "2026-04",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "0000981",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000981",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000981",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "0000981",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000981",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000981",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000981",
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0001015",
+          "month": "2026-01",
+          "notified": 16,
+          "confirmed": 15
+        },
+        {
+          "code": "0001015",
+          "month": "2026-02",
+          "notified": 21,
+          "confirmed": 19
+        },
+        {
+          "code": "0001015",
+          "month": "2026-03",
+          "notified": 12,
+          "confirmed": 7
+        },
+        {
+          "code": "0001015",
+          "month": "2026-04",
+          "notified": 25,
+          "confirmed": 21
+        },
+        {
+          "code": "0001015",
+          "month": "2026-05",
+          "notified": 34,
+          "confirmed": 25
+        },
+        {
+          "code": "0001015",
+          "month": "2026-06",
+          "notified": 34,
+          "confirmed": 29
+        },
+        {
+          "code": "0001015",
+          "month": "2026-07",
+          "notified": 34,
+          "confirmed": 28
+        },
+        {
+          "code": "0001015",
+          "month": "2026-08",
+          "notified": 40,
+          "confirmed": 26
+        },
+        {
+          "code": "0001015",
+          "month": "2026-09",
+          "notified": 37,
+          "confirmed": 22
+        },
+        {
+          "code": "0001015",
+          "month": "2026-10",
+          "notified": 47,
+          "confirmed": 23
+        },
+        {
+          "code": "0001015",
+          "month": "2026-11",
+          "notified": 59,
+          "confirmed": 12
+        },
+        {
+          "code": "0001031",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0001082",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001090",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001090",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001112",
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0001120",
+          "month": "2026-01",
+          "notified": 27,
+          "confirmed": 16
+        },
+        {
+          "code": "0001120",
+          "month": "2026-02",
+          "notified": 27,
+          "confirmed": 18
+        },
+        {
+          "code": "0001120",
+          "month": "2026-03",
+          "notified": 32,
+          "confirmed": 28
+        },
+        {
+          "code": "0001120",
+          "month": "2026-04",
+          "notified": 62,
+          "confirmed": 51
+        },
+        {
+          "code": "0001120",
+          "month": "2026-05",
+          "notified": 66,
+          "confirmed": 61
+        },
+        {
+          "code": "0001120",
+          "month": "2026-06",
+          "notified": 95,
+          "confirmed": 77
+        },
+        {
+          "code": "0001120",
+          "month": "2026-07",
+          "notified": 158,
+          "confirmed": 115
+        },
+        {
+          "code": "0001120",
+          "month": "2026-08",
+          "notified": 98,
+          "confirmed": 63
+        },
+        {
+          "code": "0001120",
+          "month": "2026-09",
+          "notified": 86,
+          "confirmed": 48
+        },
+        {
+          "code": "0001120",
+          "month": "2026-10",
+          "notified": 118,
+          "confirmed": 75
+        },
+        {
+          "code": "0001120",
+          "month": "2026-11",
+          "notified": 42,
+          "confirmed": 9
+        },
+        {
+          "code": "0001163",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001163",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001236",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001236",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001236",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001252",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001333",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001414",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001511",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001546",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0002097",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0002100",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-01",
+          "notified": 7,
+          "confirmed": 7
+        },
+        {
+          "code": "0020516",
+          "month": "2026-02",
+          "notified": 17,
+          "confirmed": 17
+        },
+        {
+          "code": "0020516",
+          "month": "2026-03",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "0020516",
+          "month": "2026-04",
+          "notified": 27,
+          "confirmed": 27
+        },
+        {
+          "code": "0020516",
+          "month": "2026-05",
+          "notified": 28,
+          "confirmed": 27
+        },
+        {
+          "code": "0020516",
+          "month": "2026-06",
+          "notified": 27,
+          "confirmed": 27
+        },
+        {
+          "code": "0020516",
+          "month": "2026-07",
+          "notified": 21,
+          "confirmed": 20
+        },
+        {
+          "code": "0020516",
+          "month": "2026-08",
+          "notified": 22,
+          "confirmed": 22
+        },
+        {
+          "code": "0020516",
+          "month": "2026-09",
+          "notified": 18,
+          "confirmed": 17
+        },
+        {
+          "code": "0020516",
+          "month": "2026-10",
+          "notified": 26,
+          "confirmed": 13
+        },
+        {
+          "code": "0020516",
+          "month": "2026-11",
+          "notified": 21,
+          "confirmed": 0
+        },
+        {
+          "code": "0020567",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0020567",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0022209",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0022217",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0022292",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0022314",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0024538",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0026379",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0028045",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0028096",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0028665",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0113956",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0113964",
+          "month": "2026-03",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "0134252",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0134252",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0134252",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0134252",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0134252",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0265500",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0509248",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0509248",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0724130",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0889490",
+          "month": "2026-01",
+          "notified": 27,
+          "confirmed": 20
+        },
+        {
+          "code": "0889490",
+          "month": "2026-02",
+          "notified": 8,
+          "confirmed": 6
+        },
+        {
+          "code": "0889490",
+          "month": "2026-03",
+          "notified": 16,
+          "confirmed": 12
+        },
+        {
+          "code": "0889490",
+          "month": "2026-04",
+          "notified": 8,
+          "confirmed": 7
+        },
+        {
+          "code": "0889490",
+          "month": "2026-05",
+          "notified": 25,
+          "confirmed": 21
+        },
+        {
+          "code": "0889490",
+          "month": "2026-06",
+          "notified": 46,
+          "confirmed": 31
+        },
+        {
+          "code": "0889490",
+          "month": "2026-07",
+          "notified": 60,
+          "confirmed": 31
+        },
+        {
+          "code": "0889490",
+          "month": "2026-08",
+          "notified": 51,
+          "confirmed": 32
+        },
+        {
+          "code": "0889490",
+          "month": "2026-09",
+          "notified": 35,
+          "confirmed": 16
+        },
+        {
+          "code": "0889490",
+          "month": "2026-10",
+          "notified": 51,
+          "confirmed": 22
+        },
+        {
+          "code": "0889490",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0895490",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2352516",
+          "month": "2026-01",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "2352516",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "2352516",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2352516",
+          "month": "2026-04",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "2352516",
+          "month": "2026-05",
+          "notified": 10,
+          "confirmed": 4
+        },
+        {
+          "code": "2352516",
+          "month": "2026-06",
+          "notified": 13,
+          "confirmed": 10
+        },
+        {
+          "code": "2352516",
+          "month": "2026-07",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "2352516",
+          "month": "2026-08",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "2352516",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "2352516",
+          "month": "2026-10",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "2355906",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2427427",
+          "month": "2026-01",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "2427427",
+          "month": "2026-02",
+          "notified": 9,
+          "confirmed": 5
+        },
+        {
+          "code": "2427427",
+          "month": "2026-03",
+          "notified": 17,
+          "confirmed": 13
+        },
+        {
+          "code": "2427427",
+          "month": "2026-04",
+          "notified": 8,
+          "confirmed": 3
+        },
+        {
+          "code": "2427427",
+          "month": "2026-05",
+          "notified": 7,
+          "confirmed": 5
+        },
+        {
+          "code": "2427427",
+          "month": "2026-06",
+          "notified": 6,
+          "confirmed": 4
+        },
+        {
+          "code": "2427427",
+          "month": "2026-07",
+          "notified": 11,
+          "confirmed": 8
+        },
+        {
+          "code": "2427427",
+          "month": "2026-08",
+          "notified": 15,
+          "confirmed": 4
+        },
+        {
+          "code": "2427427",
+          "month": "2026-09",
+          "notified": 8,
+          "confirmed": 2
+        },
+        {
+          "code": "2427427",
+          "month": "2026-10",
+          "notified": 6,
+          "confirmed": 3
+        },
+        {
+          "code": "2427427",
+          "month": "2026-11",
+          "notified": 5,
+          "confirmed": 2
+        },
+        {
+          "code": "2517132",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2517132",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2517132",
+          "month": "2026-05",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "2517132",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "2517132",
+          "month": "2026-07",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "2517132",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2517132",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2517132",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2517140",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "2517140",
+          "month": "2026-06",
+          "notified": 6,
+          "confirmed": 4
+        },
+        {
+          "code": "2517140",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "2517140",
+          "month": "2026-08",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "2711613",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2711613",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2711923",
+          "month": "2026-01",
+          "notified": 22,
+          "confirmed": 22
+        },
+        {
+          "code": "2711923",
+          "month": "2026-02",
+          "notified": 16,
+          "confirmed": 16
+        },
+        {
+          "code": "2711923",
+          "month": "2026-03",
+          "notified": 16,
+          "confirmed": 16
+        },
+        {
+          "code": "2711923",
+          "month": "2026-04",
+          "notified": 11,
+          "confirmed": 8
+        },
+        {
+          "code": "2711923",
+          "month": "2026-05",
+          "notified": 25,
+          "confirmed": 17
+        },
+        {
+          "code": "2711923",
+          "month": "2026-06",
+          "notified": 33,
+          "confirmed": 30
+        },
+        {
+          "code": "2711923",
+          "month": "2026-07",
+          "notified": 17,
+          "confirmed": 16
+        },
+        {
+          "code": "2711923",
+          "month": "2026-08",
+          "notified": 18,
+          "confirmed": 17
+        },
+        {
+          "code": "2711923",
+          "month": "2026-09",
+          "notified": 6,
+          "confirmed": 4
+        },
+        {
+          "code": "2711923",
+          "month": "2026-10",
+          "notified": 12,
+          "confirmed": 9
+        },
+        {
+          "code": "2711923",
+          "month": "2026-11",
+          "notified": 7,
+          "confirmed": 7
+        },
+        {
+          "code": "2711974",
+          "month": "2026-01",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "2711974",
+          "month": "2026-02",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "2711974",
+          "month": "2026-03",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "2711974",
+          "month": "2026-04",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "2711974",
+          "month": "2026-05",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "2711974",
+          "month": "2026-06",
+          "notified": 8,
+          "confirmed": 8
+        },
+        {
+          "code": "2711974",
+          "month": "2026-07",
+          "notified": 17,
+          "confirmed": 15
+        },
+        {
+          "code": "2711974",
+          "month": "2026-08",
+          "notified": 8,
+          "confirmed": 7
+        },
+        {
+          "code": "2711974",
+          "month": "2026-09",
+          "notified": 12,
+          "confirmed": 12
+        },
+        {
+          "code": "2711974",
+          "month": "2026-10",
+          "notified": 14,
+          "confirmed": 14
+        },
+        {
+          "code": "2711974",
+          "month": "2026-11",
+          "notified": 14,
+          "confirmed": 14
+        },
+        {
+          "code": "2752743",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "2752743",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "2752743",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "2752743",
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "2752808",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2752824",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2777460",
+          "month": "2026-01",
+          "notified": 8,
+          "confirmed": 7
+        },
+        {
+          "code": "2777460",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2777460",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "2777460",
+          "month": "2026-04",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "2777460",
+          "month": "2026-05",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "2777460",
+          "month": "2026-07",
+          "notified": 6,
+          "confirmed": 3
+        },
+        {
+          "code": "2777460",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "2777460",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2785269",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "2785269",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2802783",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "2802783",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "2802783",
+          "month": "2026-03",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "2802783",
+          "month": "2026-04",
+          "notified": 7,
+          "confirmed": 6
+        },
+        {
+          "code": "2802783",
+          "month": "2026-05",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "2802783",
+          "month": "2026-06",
+          "notified": 6,
+          "confirmed": 5
+        },
+        {
+          "code": "2802783",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "2802783",
+          "month": "2026-08",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "2802783",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "2802783",
+          "month": "2026-10",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "2802783",
+          "month": "2026-11",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "3007995",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "3007995",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "3021289",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3021289",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3021289",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3374599",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "3374599",
+          "month": "2026-04",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "3374599",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "3374599",
+          "month": "2026-06",
+          "notified": 10,
+          "confirmed": 7
+        },
+        {
+          "code": "3374599",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "3374599",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "3374599",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "3470253",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "3546020",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "3546020",
+          "month": "2026-05",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "3546020",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "3546020",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "3546020",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3562638",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "3569322",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "4426150",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "4426150",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "4426150",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "4611292",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "4841654",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "4841654",
+          "month": "2026-05",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "4841654",
+          "month": "2026-06",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "4841654",
+          "month": "2026-07",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "4841654",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "4841654",
+          "month": "2026-10",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "4960637",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "4960637",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "4960637",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "4960637",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "4960637",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "4960637",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5320380",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5342074",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5392136",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5392136",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5392136",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5396670",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5396670",
+          "month": "2026-06",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "5396670",
+          "month": "2026-07",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "5396670",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5396670",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5437571",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5437571",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5437571",
+          "month": "2026-04",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "5437571",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5437571",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5540739",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5540739",
+          "month": "2026-04",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5540739",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "5540739",
+          "month": "2026-07",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5540739",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "5540739",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "5601053",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5601053",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5628008",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5628008",
+          "month": "2026-02",
+          "notified": 6,
+          "confirmed": 5
+        },
+        {
+          "code": "5628008",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5628008",
+          "month": "2026-04",
+          "notified": 7,
+          "confirmed": 6
+        },
+        {
+          "code": "5628008",
+          "month": "2026-05",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "5628008",
+          "month": "2026-06",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "5628008",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "5628008",
+          "month": "2026-08",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "5628008",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5628008",
+          "month": "2026-10",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "5628008",
+          "month": "2026-11",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "5686423",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5686423",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5686423",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5686423",
+          "month": "2026-07",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5686423",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5686423",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5686423",
+          "month": "2026-11",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "5937981",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5952301",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5952301",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5952301",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "5952301",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "5952301",
+          "month": "2026-10",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "6051170",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6334067",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6468918",
+          "month": "2026-02",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "6471188",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6471188",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "6471188",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6472982",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "6472982",
+          "month": "2026-03",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6472982",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6472982",
+          "month": "2026-05",
+          "notified": 8,
+          "confirmed": 8
+        },
+        {
+          "code": "6472982",
+          "month": "2026-06",
+          "notified": 16,
+          "confirmed": 16
+        },
+        {
+          "code": "6472982",
+          "month": "2026-07",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6472982",
+          "month": "2026-08",
+          "notified": 11,
+          "confirmed": 11
+        },
+        {
+          "code": "6472982",
+          "month": "2026-09",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "6472982",
+          "month": "2026-10",
+          "notified": 6,
+          "confirmed": 3
+        },
+        {
+          "code": "6472982",
+          "month": "2026-11",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-05",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6475345",
+          "month": "2026-06",
+          "notified": 10,
+          "confirmed": 10
+        },
+        {
+          "code": "6475345",
+          "month": "2026-07",
+          "notified": 12,
+          "confirmed": 12
+        },
+        {
+          "code": "6475345",
+          "month": "2026-08",
+          "notified": 9,
+          "confirmed": 9
+        },
+        {
+          "code": "6475345",
+          "month": "2026-09",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "6475345",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "6475345",
+          "month": "2026-11",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "6481876",
+          "month": "2026-01",
+          "notified": 49,
+          "confirmed": 45
+        },
+        {
+          "code": "6481876",
+          "month": "2026-02",
+          "notified": 124,
+          "confirmed": 122
+        },
+        {
+          "code": "6481876",
+          "month": "2026-03",
+          "notified": 55,
+          "confirmed": 52
+        },
+        {
+          "code": "6481876",
+          "month": "2026-04",
+          "notified": 54,
+          "confirmed": 51
+        },
+        {
+          "code": "6481876",
+          "month": "2026-05",
+          "notified": 101,
+          "confirmed": 78
+        },
+        {
+          "code": "6481876",
+          "month": "2026-06",
+          "notified": 57,
+          "confirmed": 42
+        },
+        {
+          "code": "6481876",
+          "month": "2026-07",
+          "notified": 117,
+          "confirmed": 83
+        },
+        {
+          "code": "6481876",
+          "month": "2026-08",
+          "notified": 77,
+          "confirmed": 47
+        },
+        {
+          "code": "6481876",
+          "month": "2026-09",
+          "notified": 87,
+          "confirmed": 58
+        },
+        {
+          "code": "6481876",
+          "month": "2026-10",
+          "notified": 77,
+          "confirmed": 51
+        },
+        {
+          "code": "6488315",
+          "month": "2026-01",
+          "notified": 16,
+          "confirmed": 12
+        },
+        {
+          "code": "6488315",
+          "month": "2026-02",
+          "notified": 27,
+          "confirmed": 18
+        },
+        {
+          "code": "6488315",
+          "month": "2026-03",
+          "notified": 10,
+          "confirmed": 7
+        },
+        {
+          "code": "6488315",
+          "month": "2026-04",
+          "notified": 11,
+          "confirmed": 11
+        },
+        {
+          "code": "6488315",
+          "month": "2026-05",
+          "notified": 8,
+          "confirmed": 8
+        },
+        {
+          "code": "6488315",
+          "month": "2026-06",
+          "notified": 17,
+          "confirmed": 16
+        },
+        {
+          "code": "6488315",
+          "month": "2026-07",
+          "notified": 16,
+          "confirmed": 16
+        },
+        {
+          "code": "6488315",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6488315",
+          "month": "2026-10",
+          "notified": 15,
+          "confirmed": 12
+        },
+        {
+          "code": "6503640",
+          "month": "2026-05",
+          "notified": 8,
+          "confirmed": 8
+        },
+        {
+          "code": "6503640",
+          "month": "2026-06",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6503640",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "6503640",
+          "month": "2026-08",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "6503640",
+          "month": "2026-09",
+          "notified": 14,
+          "confirmed": 14
+        },
+        {
+          "code": "6503640",
+          "month": "2026-10",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "6508510",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6508510",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6508510",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "6508510",
+          "month": "2026-06",
+          "notified": 8,
+          "confirmed": 8
+        },
+        {
+          "code": "6508510",
+          "month": "2026-07",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "6508510",
+          "month": "2026-08",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "6508510",
+          "month": "2026-09",
+          "notified": 7,
+          "confirmed": 7
+        },
+        {
+          "code": "6508561",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "6508561",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6508561",
+          "month": "2026-07",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6508561",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "6508561",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "6508561",
+          "month": "2026-10",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6508960",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6508960",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6508960",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6508960",
+          "month": "2026-06",
+          "notified": 11,
+          "confirmed": 11
+        },
+        {
+          "code": "6508960",
+          "month": "2026-07",
+          "notified": 7,
+          "confirmed": 7
+        },
+        {
+          "code": "6508960",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6508960",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6508960",
+          "month": "2026-10",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "6508960",
+          "month": "2026-11",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "6530389",
+          "month": "2026-01",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "6530389",
+          "month": "2026-02",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "6530389",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6703437",
+          "month": "2026-01",
+          "notified": 19,
+          "confirmed": 19
+        },
+        {
+          "code": "6703437",
+          "month": "2026-02",
+          "notified": 10,
+          "confirmed": 10
+        },
+        {
+          "code": "6703437",
+          "month": "2026-03",
+          "notified": 8,
+          "confirmed": 8
+        },
+        {
+          "code": "6703437",
+          "month": "2026-04",
+          "notified": 25,
+          "confirmed": 25
+        },
+        {
+          "code": "6703437",
+          "month": "2026-05",
+          "notified": 21,
+          "confirmed": 20
+        },
+        {
+          "code": "6703437",
+          "month": "2026-06",
+          "notified": 19,
+          "confirmed": 19
+        },
+        {
+          "code": "6703437",
+          "month": "2026-07",
+          "notified": 20,
+          "confirmed": 20
+        },
+        {
+          "code": "6703437",
+          "month": "2026-08",
+          "notified": 13,
+          "confirmed": 13
+        },
+        {
+          "code": "6703437",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "6703437",
+          "month": "2026-10",
+          "notified": 14,
+          "confirmed": 10
+        },
+        {
+          "code": "6703437",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6726852",
+          "month": "2026-01",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6726852",
+          "month": "2026-02",
+          "notified": 8,
+          "confirmed": 8
+        },
+        {
+          "code": "6726852",
+          "month": "2026-03",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "6726852",
+          "month": "2026-04",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6726852",
+          "month": "2026-05",
+          "notified": 13,
+          "confirmed": 11
+        },
+        {
+          "code": "6726852",
+          "month": "2026-06",
+          "notified": 23,
+          "confirmed": 15
+        },
+        {
+          "code": "6726852",
+          "month": "2026-07",
+          "notified": 25,
+          "confirmed": 17
+        },
+        {
+          "code": "6726852",
+          "month": "2026-08",
+          "notified": 41,
+          "confirmed": 27
+        },
+        {
+          "code": "6726852",
+          "month": "2026-09",
+          "notified": 28,
+          "confirmed": 12
+        },
+        {
+          "code": "6726852",
+          "month": "2026-10",
+          "notified": 17,
+          "confirmed": 11
+        },
+        {
+          "code": "6726852",
+          "month": "2026-11",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "6892442",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6916279",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6962831",
+          "month": "2026-01",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "6962831",
+          "month": "2026-02",
+          "notified": 13,
+          "confirmed": 10
+        },
+        {
+          "code": "6962831",
+          "month": "2026-03",
+          "notified": 11,
+          "confirmed": 10
+        },
+        {
+          "code": "6962831",
+          "month": "2026-04",
+          "notified": 23,
+          "confirmed": 16
+        },
+        {
+          "code": "6962831",
+          "month": "2026-05",
+          "notified": 30,
+          "confirmed": 25
+        },
+        {
+          "code": "6962831",
+          "month": "2026-06",
+          "notified": 60,
+          "confirmed": 41
+        },
+        {
+          "code": "6962831",
+          "month": "2026-07",
+          "notified": 71,
+          "confirmed": 54
+        },
+        {
+          "code": "6962831",
+          "month": "2026-08",
+          "notified": 49,
+          "confirmed": 35
+        },
+        {
+          "code": "6962831",
+          "month": "2026-09",
+          "notified": 25,
+          "confirmed": 10
+        },
+        {
+          "code": "6962831",
+          "month": "2026-10",
+          "notified": 28,
+          "confirmed": 14
+        },
+        {
+          "code": "7415788",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7563736",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "7563736",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "7563736",
+          "month": "2026-09",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "7563736",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7563736",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7775504",
+          "month": "2026-01",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "7775504",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "7775504",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7775504",
+          "month": "2026-05",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "7775504",
+          "month": "2026-06",
+          "notified": 6,
+          "confirmed": 6
+        },
+        {
+          "code": "7775504",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "7775504",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7845367",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7890370",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7890370",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7890370",
+          "month": "2026-03",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "7890370",
+          "month": "2026-04",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "7890370",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7890370",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "7890370",
+          "month": "2026-07",
+          "notified": 13,
+          "confirmed": 13
+        },
+        {
+          "code": "7890370",
+          "month": "2026-08",
+          "notified": 31,
+          "confirmed": 31
+        },
+        {
+          "code": "7890370",
+          "month": "2026-09",
+          "notified": 26,
+          "confirmed": 26
+        },
+        {
+          "code": "7890370",
+          "month": "2026-10",
+          "notified": 16,
+          "confirmed": 16
+        },
+        {
+          "code": "7890370",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7944217",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7944217",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7958838",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7958838",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "7958838",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7958838",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7958838",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "7958838",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "8097283",
+          "month": "2026-04",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "8097283",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "8097283",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "8097283",
+          "month": "2026-07",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "8097283",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "8097283",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "8097283",
+          "month": "2026-11",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "9069569",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9069747",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9069747",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9069747",
+          "month": "2026-03",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "9069747",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9069747",
+          "month": "2026-05",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "9069747",
+          "month": "2026-06",
+          "notified": 5,
+          "confirmed": 5
+        },
+        {
+          "code": "9069747",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "9109897",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "9109897",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9109897",
+          "month": "2026-04",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "9109897",
+          "month": "2026-05",
+          "notified": 9,
+          "confirmed": 5
+        },
+        {
+          "code": "9109897",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "9109897",
+          "month": "2026-07",
+          "notified": 6,
+          "confirmed": 3
+        },
+        {
+          "code": "9109897",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9109897",
+          "month": "2026-10",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "9115277",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "9115277",
+          "month": "2026-02",
+          "notified": 9,
+          "confirmed": 9
+        },
+        {
+          "code": "9115277",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "9115277",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9115277",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9115277",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "9115277",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "9115277",
+          "month": "2026-11",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "9145133",
+          "month": "2026-01",
+          "notified": 22,
+          "confirmed": 13
+        },
+        {
+          "code": "9145133",
+          "month": "2026-02",
+          "notified": 94,
+          "confirmed": 74
+        },
+        {
+          "code": "9145133",
+          "month": "2026-03",
+          "notified": 27,
+          "confirmed": 18
+        },
+        {
+          "code": "9145133",
+          "month": "2026-04",
+          "notified": 39,
+          "confirmed": 24
+        },
+        {
+          "code": "9145133",
+          "month": "2026-05",
+          "notified": 51,
+          "confirmed": 35
+        },
+        {
+          "code": "9145133",
+          "month": "2026-06",
+          "notified": 11,
+          "confirmed": 7
+        },
+        {
+          "code": "9145133",
+          "month": "2026-07",
+          "notified": 10,
+          "confirmed": 8
+        },
+        {
+          "code": "9145133",
+          "month": "2026-10",
+          "notified": 17,
+          "confirmed": 4
+        },
+        {
+          "code": "9145133",
+          "month": "2026-11",
+          "notified": 27,
+          "confirmed": 4
+        },
+        {
+          "code": "9384324",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9384324",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9384324",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9624864",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "9624864",
+          "month": "2026-02",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "9624864",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9624864",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9624864",
+          "month": "2026-05",
+          "notified": 6,
+          "confirmed": 3
+        },
+        {
+          "code": "9624864",
+          "month": "2026-06",
+          "notified": 13,
+          "confirmed": 8
+        },
+        {
+          "code": "9624864",
+          "month": "2026-07",
+          "notified": 18,
+          "confirmed": 13
+        },
+        {
+          "code": "9624864",
+          "month": "2026-08",
+          "notified": 10,
+          "confirmed": 6
+        },
+        {
+          "code": "9624864",
+          "month": "2026-09",
+          "notified": 5,
+          "confirmed": 1
+        },
+        {
+          "code": "9643486",
+          "month": "2026-02",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "9643486",
+          "month": "2026-03",
+          "notified": 6,
+          "confirmed": 5
+        },
+        {
+          "code": "9643486",
+          "month": "2026-04",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "9643486",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "9671013",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9671013",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "9671013",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "9768904",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        }
+      ],
+      "months": [
+        {
+          "month": "2026-01",
+          "notified": 321,
+          "confirmed": 273
+        },
+        {
+          "month": "2026-02",
+          "notified": 500,
+          "confirmed": 436
+        },
+        {
+          "month": "2026-03",
+          "notified": 348,
+          "confirmed": 302
+        },
+        {
+          "month": "2026-04",
+          "notified": 443,
+          "confirmed": 373
+        },
+        {
+          "month": "2026-05",
+          "notified": 637,
+          "confirmed": 527
+        },
+        {
+          "month": "2026-06",
+          "notified": 797,
+          "confirmed": 657
+        },
+        {
+          "month": "2026-07",
+          "notified": 947,
+          "confirmed": 740
+        },
+        {
+          "month": "2026-08",
+          "notified": 754,
+          "confirmed": 564
+        },
+        {
+          "month": "2026-09",
+          "notified": 603,
+          "confirmed": 425
+        },
+        {
+          "month": "2026-10",
+          "notified": 706,
+          "confirmed": 476
+        },
+        {
+          "month": "2026-11",
+          "notified": 322,
+          "confirmed": 136
+        }
+      ]
+    },
+    "zika": {
+      "through": "2026-11-04",
+      "omittedDates": 0,
+      "byFacility": [
+        {
+          "code": "0000041",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000426",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000434",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000477",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000477",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000477",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000566",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-02",
+          "notified": 12,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-03",
+          "notified": 10,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-04",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-05",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-06",
+          "notified": 17,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-07",
+          "notified": 29,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-08",
+          "notified": 22,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-09",
+          "notified": 35,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-10",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "0000760",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000930",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000930",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000930",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-01",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-02",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-05",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-06",
+          "notified": 10,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-07",
+          "notified": 8,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "0001058",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0001090",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0002097",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0002100",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-01",
+          "notified": 12,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-02",
+          "notified": 40,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-03",
+          "notified": 16,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-04",
+          "notified": 34,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-05",
+          "notified": 48,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-06",
+          "notified": 39,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-07",
+          "notified": 35,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-08",
+          "notified": 9,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-10",
+          "notified": 9,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-01",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-02",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-03",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-04",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-05",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-07",
+          "notified": 6,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-09",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "2517140",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2711613",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2711613",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-01",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-03",
+          "notified": 10,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-04",
+          "notified": 14,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-05",
+          "notified": 9,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-06",
+          "notified": 12,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-07",
+          "notified": 15,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-08",
+          "notified": 11,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-09",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3153479",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3153487",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3569322",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3828867",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "4426150",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5952301",
+          "month": "2026-05",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "5952301",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "5952301",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6362494",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6468918",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6471188",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6471188",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6472982",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6472982",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-02",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-03",
+          "notified": 16,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-04",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-06",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-07",
+          "notified": 11,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-08",
+          "notified": 15,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-09",
+          "notified": 15,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-10",
+          "notified": 10,
+          "confirmed": 0
+        },
+        {
+          "code": "6703437",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6703437",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7415788",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7563736",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7775504",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7775504",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-09",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9069747",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9145133",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9671013",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        }
+      ],
+      "months": [
+        {
+          "month": "2026-01",
+          "notified": 30,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-02",
+          "notified": 78,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-03",
+          "notified": 69,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-04",
+          "notified": 61,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-05",
+          "notified": 92,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-06",
+          "notified": 98,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-07",
+          "notified": 116,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-08",
+          "notified": 75,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-09",
+          "notified": 71,
+          "confirmed": 0
+        },
+        {
+          "month": "2026-10",
+          "notified": 34,
+          "confirmed": 2
+        },
+        {
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 0
+        }
+      ]
+    },
+    "chikungunya": {
+      "through": "2026-11-19",
+      "omittedDates": 0,
+      "byFacility": [
+        {
+          "code": "0000337",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000396",
+          "month": "2026-04",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000396",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "0000396",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000418",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-05",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-06",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 2
+        },
+        {
+          "code": "0000418",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000418",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000418",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000426",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000426",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000426",
+          "month": "2026-03",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0000426",
+          "month": "2026-04",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "0000426",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000426",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000426",
+          "month": "2026-07",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000426",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "0000426",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000426",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000426",
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "0000434",
+          "month": "2026-01",
+          "notified": 6,
+          "confirmed": 0
+        },
+        {
+          "code": "0000434",
+          "month": "2026-02",
+          "notified": 11,
+          "confirmed": 1
+        },
+        {
+          "code": "0000434",
+          "month": "2026-03",
+          "notified": 7,
+          "confirmed": 2
+        },
+        {
+          "code": "0000434",
+          "month": "2026-04",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "0000434",
+          "month": "2026-05",
+          "notified": 12,
+          "confirmed": 1
+        },
+        {
+          "code": "0000434",
+          "month": "2026-06",
+          "notified": 13,
+          "confirmed": 0
+        },
+        {
+          "code": "0000434",
+          "month": "2026-07",
+          "notified": 23,
+          "confirmed": 1
+        },
+        {
+          "code": "0000434",
+          "month": "2026-08",
+          "notified": 13,
+          "confirmed": 1
+        },
+        {
+          "code": "0000434",
+          "month": "2026-09",
+          "notified": 9,
+          "confirmed": 2
+        },
+        {
+          "code": "0000434",
+          "month": "2026-10",
+          "notified": 7,
+          "confirmed": 1
+        },
+        {
+          "code": "0000434",
+          "month": "2026-11",
+          "notified": 8,
+          "confirmed": 5
+        },
+        {
+          "code": "0000477",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000477",
+          "month": "2026-03",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0000477",
+          "month": "2026-04",
+          "notified": 6,
+          "confirmed": 1
+        },
+        {
+          "code": "0000477",
+          "month": "2026-06",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "0000477",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000477",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000477",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000477",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000477",
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000531",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000566",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000566",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000566",
+          "month": "2026-09",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0000566",
+          "month": "2026-10",
+          "notified": 5,
+          "confirmed": 2
+        },
+        {
+          "code": "0000604",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000604",
+          "month": "2026-03",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "0000604",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000604",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "0000655",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000655",
+          "month": "2026-02",
+          "notified": 6,
+          "confirmed": 0
+        },
+        {
+          "code": "0000655",
+          "month": "2026-03",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0000655",
+          "month": "2026-04",
+          "notified": 7,
+          "confirmed": 1
+        },
+        {
+          "code": "0000655",
+          "month": "2026-05",
+          "notified": 8,
+          "confirmed": 0
+        },
+        {
+          "code": "0000655",
+          "month": "2026-06",
+          "notified": 13,
+          "confirmed": 1
+        },
+        {
+          "code": "0000655",
+          "month": "2026-07",
+          "notified": 9,
+          "confirmed": 1
+        },
+        {
+          "code": "0000655",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000655",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000655",
+          "month": "2026-11",
+          "notified": 5,
+          "confirmed": 2
+        },
+        {
+          "code": "0000671",
+          "month": "2026-01",
+          "notified": 8,
+          "confirmed": 1
+        },
+        {
+          "code": "0000671",
+          "month": "2026-02",
+          "notified": 14,
+          "confirmed": 0
+        },
+        {
+          "code": "0000671",
+          "month": "2026-03",
+          "notified": 18,
+          "confirmed": 3
+        },
+        {
+          "code": "0000671",
+          "month": "2026-04",
+          "notified": 16,
+          "confirmed": 6
+        },
+        {
+          "code": "0000671",
+          "month": "2026-05",
+          "notified": 15,
+          "confirmed": 7
+        },
+        {
+          "code": "0000671",
+          "month": "2026-06",
+          "notified": 30,
+          "confirmed": 9
+        },
+        {
+          "code": "0000671",
+          "month": "2026-07",
+          "notified": 38,
+          "confirmed": 5
+        },
+        {
+          "code": "0000671",
+          "month": "2026-08",
+          "notified": 30,
+          "confirmed": 5
+        },
+        {
+          "code": "0000671",
+          "month": "2026-09",
+          "notified": 47,
+          "confirmed": 8
+        },
+        {
+          "code": "0000671",
+          "month": "2026-10",
+          "notified": 22,
+          "confirmed": 1
+        },
+        {
+          "code": "0000671",
+          "month": "2026-11",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "0000760",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000779",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000779",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000817",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000833",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000833",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000833",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000868",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000868",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000930",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000930",
+          "month": "2026-05",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0000930",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000930",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0000930",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000930",
+          "month": "2026-09",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "0000965",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0000965",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000981",
+          "month": "2026-01",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "0000981",
+          "month": "2026-04",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0000981",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000981",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0000981",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0000981",
+          "month": "2026-08",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0000981",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0000981",
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-01",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-02",
+          "notified": 7,
+          "confirmed": 1
+        },
+        {
+          "code": "0001015",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-05",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-06",
+          "notified": 9,
+          "confirmed": 1
+        },
+        {
+          "code": "0001015",
+          "month": "2026-07",
+          "notified": 12,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-08",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0001015",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001015",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001031",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0001082",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001090",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001112",
+          "month": "2026-11",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0001120",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001120",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001120",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0001120",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001120",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "0001120",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001163",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001163",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0001236",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001244",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001252",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001252",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001333",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001333",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001333",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "0001333",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001333",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0001392",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001414",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0001503",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0002046",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0002046",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0002097",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0002100",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0002100",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-01",
+          "notified": 17,
+          "confirmed": 1
+        },
+        {
+          "code": "0020516",
+          "month": "2026-02",
+          "notified": 42,
+          "confirmed": 3
+        },
+        {
+          "code": "0020516",
+          "month": "2026-03",
+          "notified": 17,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-04",
+          "notified": 33,
+          "confirmed": 3
+        },
+        {
+          "code": "0020516",
+          "month": "2026-05",
+          "notified": 47,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-06",
+          "notified": 38,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-07",
+          "notified": 36,
+          "confirmed": 2
+        },
+        {
+          "code": "0020516",
+          "month": "2026-08",
+          "notified": 9,
+          "confirmed": 0
+        },
+        {
+          "code": "0020516",
+          "month": "2026-09",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "0020516",
+          "month": "2026-10",
+          "notified": 12,
+          "confirmed": 5
+        },
+        {
+          "code": "0020516",
+          "month": "2026-11",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "0022195",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0022225",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0022276",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0022314",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0022403",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0022454",
+          "month": "2026-02",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "0024538",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0026336",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0026344",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0028045",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0029041",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0029114",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0889490",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "0889490",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "0889490",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0889490",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "0889490",
+          "month": "2026-10",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "2352516",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2352516",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2352516",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2352516",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2352516",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "2352516",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2352516",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2352516",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2427427",
+          "month": "2026-01",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-02",
+          "notified": 8,
+          "confirmed": 1
+        },
+        {
+          "code": "2427427",
+          "month": "2026-03",
+          "notified": 14,
+          "confirmed": 3
+        },
+        {
+          "code": "2427427",
+          "month": "2026-04",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-05",
+          "notified": 6,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-08",
+          "notified": 11,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-10",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "2427427",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2517140",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2711613",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2711613",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2711613",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2711923",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2711923",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2711923",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2711974",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2711974",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2711974",
+          "month": "2026-07",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "2711974",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 3
+        },
+        {
+          "code": "2711974",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "2752743",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2752743",
+          "month": "2026-07",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "2752743",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2752743",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "2752743",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "2752743",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "2802783",
+          "month": "2026-01",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "2802783",
+          "month": "2026-02",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "2802783",
+          "month": "2026-03",
+          "notified": 11,
+          "confirmed": 4
+        },
+        {
+          "code": "2802783",
+          "month": "2026-04",
+          "notified": 18,
+          "confirmed": 4
+        },
+        {
+          "code": "2802783",
+          "month": "2026-05",
+          "notified": 17,
+          "confirmed": 3
+        },
+        {
+          "code": "2802783",
+          "month": "2026-06",
+          "notified": 15,
+          "confirmed": 5
+        },
+        {
+          "code": "2802783",
+          "month": "2026-07",
+          "notified": 15,
+          "confirmed": 4
+        },
+        {
+          "code": "2802783",
+          "month": "2026-08",
+          "notified": 10,
+          "confirmed": 4
+        },
+        {
+          "code": "2802783",
+          "month": "2026-09",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "2802783",
+          "month": "2026-10",
+          "notified": 6,
+          "confirmed": 4
+        },
+        {
+          "code": "2802783",
+          "month": "2026-11",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "3007995",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3021289",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3153479",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3153487",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3371336",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3374599",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "3374599",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3546020",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "3569322",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3569322",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "3828867",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "4426150",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "4426150",
+          "month": "2026-03",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "4426150",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5139155",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "5392136",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5396670",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5437571",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "5437571",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "5601037",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5601053",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "5952301",
+          "month": "2026-02",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "5952301",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5952301",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5952301",
+          "month": "2026-05",
+          "notified": 5,
+          "confirmed": 1
+        },
+        {
+          "code": "5952301",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "5952301",
+          "month": "2026-07",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "5952301",
+          "month": "2026-08",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "5952301",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "5952301",
+          "month": "2026-10",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "6334067",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6362494",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6468918",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6468918",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6471188",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6471188",
+          "month": "2026-02",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "6471188",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6471188",
+          "month": "2026-05",
+          "notified": 5,
+          "confirmed": 1
+        },
+        {
+          "code": "6471188",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "6471188",
+          "month": "2026-07",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "6472982",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6472982",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6472982",
+          "month": "2026-08",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "6472982",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-01",
+          "notified": 13,
+          "confirmed": 4
+        },
+        {
+          "code": "6475345",
+          "month": "2026-02",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-03",
+          "notified": 13,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-06",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-07",
+          "notified": 6,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-08",
+          "notified": 13,
+          "confirmed": 0
+        },
+        {
+          "code": "6475345",
+          "month": "2026-09",
+          "notified": 20,
+          "confirmed": 8
+        },
+        {
+          "code": "6475345",
+          "month": "2026-10",
+          "notified": 7,
+          "confirmed": 1
+        },
+        {
+          "code": "6475345",
+          "month": "2026-11",
+          "notified": 8,
+          "confirmed": 1
+        },
+        {
+          "code": "6481876",
+          "month": "2026-01",
+          "notified": 11,
+          "confirmed": 4
+        },
+        {
+          "code": "6481876",
+          "month": "2026-02",
+          "notified": 19,
+          "confirmed": 4
+        },
+        {
+          "code": "6481876",
+          "month": "2026-03",
+          "notified": 15,
+          "confirmed": 7
+        },
+        {
+          "code": "6481876",
+          "month": "2026-04",
+          "notified": 48,
+          "confirmed": 12
+        },
+        {
+          "code": "6481876",
+          "month": "2026-05",
+          "notified": 58,
+          "confirmed": 16
+        },
+        {
+          "code": "6481876",
+          "month": "2026-06",
+          "notified": 84,
+          "confirmed": 11
+        },
+        {
+          "code": "6481876",
+          "month": "2026-07",
+          "notified": 65,
+          "confirmed": 19
+        },
+        {
+          "code": "6481876",
+          "month": "2026-08",
+          "notified": 87,
+          "confirmed": 9
+        },
+        {
+          "code": "6481876",
+          "month": "2026-09",
+          "notified": 94,
+          "confirmed": 45
+        },
+        {
+          "code": "6481876",
+          "month": "2026-10",
+          "notified": 60,
+          "confirmed": 37
+        },
+        {
+          "code": "6488315",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6488315",
+          "month": "2026-02",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "6488315",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6488315",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6488315",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6488315",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6488315",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6503640",
+          "month": "2026-02",
+          "notified": 4,
+          "confirmed": 0
+        },
+        {
+          "code": "6503640",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6503640",
+          "month": "2026-05",
+          "notified": 6,
+          "confirmed": 1
+        },
+        {
+          "code": "6503640",
+          "month": "2026-06",
+          "notified": 7,
+          "confirmed": 0
+        },
+        {
+          "code": "6503640",
+          "month": "2026-07",
+          "notified": 6,
+          "confirmed": 1
+        },
+        {
+          "code": "6503640",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6508510",
+          "month": "2026-03",
+          "notified": 5,
+          "confirmed": 2
+        },
+        {
+          "code": "6508510",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6508510",
+          "month": "2026-07",
+          "notified": 6,
+          "confirmed": 1
+        },
+        {
+          "code": "6508510",
+          "month": "2026-08",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "6508510",
+          "month": "2026-09",
+          "notified": 12,
+          "confirmed": 12
+        },
+        {
+          "code": "6508561",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6508561",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6508561",
+          "month": "2026-08",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "6508960",
+          "month": "2026-03",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6530389",
+          "month": "2026-01",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "6530389",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6703437",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6703437",
+          "month": "2026-02",
+          "notified": 5,
+          "confirmed": 2
+        },
+        {
+          "code": "6703437",
+          "month": "2026-03",
+          "notified": 9,
+          "confirmed": 1
+        },
+        {
+          "code": "6703437",
+          "month": "2026-04",
+          "notified": 9,
+          "confirmed": 1
+        },
+        {
+          "code": "6703437",
+          "month": "2026-05",
+          "notified": 14,
+          "confirmed": 0
+        },
+        {
+          "code": "6703437",
+          "month": "2026-06",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "6703437",
+          "month": "2026-07",
+          "notified": 8,
+          "confirmed": 1
+        },
+        {
+          "code": "6703437",
+          "month": "2026-08",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "6703437",
+          "month": "2026-10",
+          "notified": 5,
+          "confirmed": 4
+        },
+        {
+          "code": "6726852",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6726852",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6726852",
+          "month": "2026-04",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "6726852",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "6726852",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "6726852",
+          "month": "2026-07",
+          "notified": 4,
+          "confirmed": 4
+        },
+        {
+          "code": "6726852",
+          "month": "2026-09",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "6726852",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6962831",
+          "month": "2026-01",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "6962831",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6962831",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6962831",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6962831",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "6962831",
+          "month": "2026-06",
+          "notified": 9,
+          "confirmed": 1
+        },
+        {
+          "code": "6962831",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "6962831",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "6962831",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7415788",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7524501",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7563736",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7563736",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7563736",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7563736",
+          "month": "2026-05",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "7563736",
+          "month": "2026-08",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "7563736",
+          "month": "2026-09",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "7563736",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7775504",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7775504",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "7775504",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "7775504",
+          "month": "2026-06",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "7775504",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "7845367",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-01",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-02",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "7890370",
+          "month": "2026-03",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "7890370",
+          "month": "2026-04",
+          "notified": 5,
+          "confirmed": 1
+        },
+        {
+          "code": "7890370",
+          "month": "2026-05",
+          "notified": 3,
+          "confirmed": 2
+        },
+        {
+          "code": "7890370",
+          "month": "2026-06",
+          "notified": 4,
+          "confirmed": 2
+        },
+        {
+          "code": "7890370",
+          "month": "2026-07",
+          "notified": 10,
+          "confirmed": 7
+        },
+        {
+          "code": "7890370",
+          "month": "2026-08",
+          "notified": 11,
+          "confirmed": 8
+        },
+        {
+          "code": "7890370",
+          "month": "2026-09",
+          "notified": 6,
+          "confirmed": 1
+        },
+        {
+          "code": "7890370",
+          "month": "2026-10",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "7946651",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "8097283",
+          "month": "2026-06",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "8097283",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "8097283",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "8097283",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "8097283",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "8504539",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9069569",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9069747",
+          "month": "2026-01",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "9069747",
+          "month": "2026-04",
+          "notified": 3,
+          "confirmed": 1
+        },
+        {
+          "code": "9069747",
+          "month": "2026-06",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "9069747",
+          "month": "2026-07",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9069747",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9109897",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9109897",
+          "month": "2026-05",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9115277",
+          "month": "2026-01",
+          "notified": 2,
+          "confirmed": 2
+        },
+        {
+          "code": "9115277",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9115277",
+          "month": "2026-04",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9145133",
+          "month": "2026-01",
+          "notified": 4,
+          "confirmed": 3
+        },
+        {
+          "code": "9145133",
+          "month": "2026-02",
+          "notified": 5,
+          "confirmed": 3
+        },
+        {
+          "code": "9145133",
+          "month": "2026-04",
+          "notified": 8,
+          "confirmed": 2
+        },
+        {
+          "code": "9145133",
+          "month": "2026-05",
+          "notified": 2,
+          "confirmed": 0
+        },
+        {
+          "code": "9145133",
+          "month": "2026-06",
+          "notified": 3,
+          "confirmed": 0
+        },
+        {
+          "code": "9145133",
+          "month": "2026-07",
+          "notified": 5,
+          "confirmed": 0
+        },
+        {
+          "code": "9145133",
+          "month": "2026-10",
+          "notified": 2,
+          "confirmed": 1
+        },
+        {
+          "code": "9145133",
+          "month": "2026-11",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9196366",
+          "month": "2026-08",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9384324",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9384324",
+          "month": "2026-10",
+          "notified": 1,
+          "confirmed": 1
+        },
+        {
+          "code": "9624864",
+          "month": "2026-02",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9624864",
+          "month": "2026-09",
+          "notified": 1,
+          "confirmed": 0
+        },
+        {
+          "code": "9643486",
+          "month": "2026-03",
+          "notified": 1,
+          "confirmed": 0
+        }
+      ],
+      "months": [
+        {
+          "month": "2026-01",
+          "notified": 112,
+          "confirmed": 28
+        },
+        {
+          "month": "2026-02",
+          "notified": 167,
+          "confirmed": 25
+        },
+        {
+          "month": "2026-03",
+          "notified": 159,
+          "confirmed": 28
+        },
+        {
+          "month": "2026-04",
+          "notified": 191,
+          "confirmed": 39
+        },
+        {
+          "month": "2026-05",
+          "notified": 245,
+          "confirmed": 39
+        },
+        {
+          "month": "2026-06",
+          "notified": 279,
+          "confirmed": 41
+        },
+        {
+          "month": "2026-07",
+          "notified": 298,
+          "confirmed": 54
+        },
+        {
+          "month": "2026-08",
+          "notified": 237,
+          "confirmed": 31
+        },
+        {
+          "month": "2026-09",
+          "notified": 256,
+          "confirmed": 111
+        },
+        {
+          "month": "2026-10",
+          "notified": 174,
+          "confirmed": 77
+        },
+        {
+          "month": "2026-11",
+          "notified": 53,
+          "confirmed": 17
+        }
+      ]
+    }
+  }
+}
