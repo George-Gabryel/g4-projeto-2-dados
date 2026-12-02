@@ -4,6 +4,7 @@ import { mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createHash } from "node:crypto";
+import { DatabaseSync } from "node:sqlite";
 import { createApplication } from "../backend/http.mjs";
 import { HISTORICAL_DB } from "../backend/paths.mjs";
 
@@ -14,8 +15,9 @@ test("API integrada preserva histórico, autentica perfis e persiste o fluxo cam
   const directory = mkdtempSync(join(tmpdir(), "argos-api-"));
   const historyHash = hash(HISTORICAL_DB);
   const dbPath = join(directory, "operacao.db");
+  const sinanPath = join(directory, "arboviroses.db");
   const password = "Senha-Local-de-Teste-2026";
-  let app = createApplication({ dbPath, adminPassword: password });
+  let app = createApplication({ dbPath, sinanPath, adminPassword: password });
   await new Promise((resolve) => app.server.listen(0, "127.0.0.1", resolve));
   let base = "http://127.0.0.1:" + app.server.address().port;
   const clients = {};
@@ -112,6 +114,70 @@ test("API integrada preserva histórico, autentica perfis e persiste o fluxo cam
         assert.equal(observed.data.summary.imputed, 0);
         assert.equal(main.data.dataQuality.edlLocations, 378);
         assert.equal(main.data.dataQuality.edlStations, 1429);
+      },
+    );
+    await t.test(
+      "Sinan expõe somente agregados municipais, preserva zero e aceita carga posterior",
+      async () => {
+        const gestor = { client: clients.gestao };
+        const load = () => request("/api/arboviroses", gestor);
+        assert.equal((await request("/api/arboviroses")).status, 401);
+        assert.equal(
+          (await request("/api/arboviroses", { client: clients.campo })).status,
+          403,
+        );
+        const initial = (await load()).data;
+        assert.equal(initial.status, "missing");
+        assert.ok(initial.months[1].ovt.idv > 0);
+        assert.equal(
+          initial.months.reduce((sum, row) => sum + row.ovt.examined, 0),
+          29462,
+        );
+
+        const db = new DatabaseSync(sinanPath);
+        db.exec(`
+        CREATE TABLE arbo_dengue (
+          nu_ano INTEGER, municipio_notificacao TEXT, dt_notific TEXT,
+          caso_confirmado INTEGER, dado_individual TEXT
+        );
+        CREATE TABLE arbo_zika AS SELECT * FROM arbo_dengue WHERE 0;
+        INSERT INTO arbo_dengue VALUES
+          (2026,'Recife','2026-02-01',1,'identificador-ficticio'),
+          (2026,'Recife','2026-02-04',0,'identificador-ficticio'),
+          (2026,'Recife','2026-03-04',0,'identificador-ficticio'),
+          (2026,'Recife','2026-02-30',1,'identificador-ficticio'),
+          (2026,'Olinda','2026-02-05',1,'identificador-ficticio'),
+          (2025,'Recife','2025-02-04',1,'identificador-ficticio');
+      `);
+        db.close();
+        const before = hash(sinanPath);
+        const { status, data } = await request("/api/arboviroses", {
+          client: clients.diretoria,
+        });
+        assert.equal(status, 200);
+        assert.equal(data.status, "loaded");
+        assert.deepEqual(data.months[1].sinan.dengue, {
+          notified: 2,
+          confirmed: 1,
+        });
+        assert.deepEqual(data.months[2].sinan.dengue, {
+          notified: 1,
+          confirmed: 0,
+        });
+        assert.equal(data.months[3].sinan.dengue, null);
+        assert.equal(
+          data.diseases.find((row) => row.id === "zika").coverage,
+          "empty",
+        );
+        assert.equal(
+          data.diseases.find((row) => row.id === "chikungunya").coverage,
+          "missing",
+        );
+        assert.doesNotMatch(
+          JSON.stringify(data),
+          /dado_individual|identificador-ficticio/,
+        );
+        assert.equal(hash(sinanPath), before);
       },
     );
     let ovt;

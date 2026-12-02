@@ -1,10 +1,35 @@
 import { api, escapeHtml as esc, number, displayDate } from "./api.mjs";
 
 let currentMap;
+const ibgeAttribution =
+  'Contorno municipal <a href="https://servicodados.ibge.gov.br/api/v3/malhas/municipios/2611606?formato=application/vnd.geo+json&qualidade=minima" target="_blank" rel="noopener">IBGE</a>';
+
 export function destroyMap() {
   currentMap?.remove();
   currentMap = null;
 }
+
+export async function drawMunicipalMap(element, isCurrent) {
+  if (!window.L) throw new Error("O componente de mapa não carregou.");
+  const geometry = await api("/assets/recife.geojson");
+  if (!isCurrent() || !element.isConnected || element.closest("[hidden]")) return;
+
+  const map = window.L.map(element, { scrollWheelZoom: false });
+  currentMap = map;
+  const boundary = window.L.geoJSON(geometry, {
+    style: { color: "#6b95ad", weight: 2, fillOpacity: 0.65 },
+  }).addTo(map);
+  map.attributionControl.addAttribution(ibgeAttribution);
+  map.fitBounds(boundary.getBounds(), { padding: [18, 18] });
+  const summary = document.createElement("p");
+  boundary.bindPopup(summary);
+
+  return (label, hasData) => {
+    summary.textContent = label;
+    boundary.setStyle({ fillColor: hasData ? "#1bbcae" : "#47677d" });
+  };
+}
+
 export async function drawMap(container, filters, onSelectStation) {
   destroyMap();
   if (!window.L)
@@ -27,9 +52,7 @@ export async function drawMap(container, filters, onSelectStation) {
     },
     interactive: false,
   }).addTo(map);
-  map.attributionControl.addAttribution(
-    'Contorno municipal <a href="https://servicodados.ibge.gov.br/api/v3/malhas/municipios/2611606?formato=application/vnd.geo+json&qualidade=minima" target="_blank" rel="noopener">IBGE</a>',
-  );
+  map.attributionControl.addAttribution(ibgeAttribution);
   const tiles = window.L.tileLayer(
     "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
     {

@@ -34,6 +34,10 @@ As permissões são verificadas na API. Contas de demonstração são habilitada
 
 ## Fluxo e análises
 
+**Arboviroses (Gestão e Diretoria).** Rode `python flows.py arboviroses` na raiz do repositório com Atlas e Neon configurados. O fluxo Python extrai da API, guarda o bruto no Atlas, padroniza os registros e grava no Neon. O backup padrão em `saida/arboviroses.db` é a fonte da tela. Se o pipeline roda em outro ambiente, disponibilize o backup nesse caminho ou defina `ARGOS_SINAN_DB` no `frontend/.env`. O botão **Atualizar dados** relê o backup.
+
+O módulo `backend/arboviruses.mjs` lê as tabelas `arbo_dengue`, `arbo_zika` e `arbo_chikungunya` em modo somente leitura e entrega apenas totais mensais ao navegador. O recorte é o município notificante Recife em 2026. O IDV usa as leituras históricas observadas e o mês da coleta. Meses sem registros no backup ficam indisponíveis. O mapa segue o limite do município do IBGE e a tela informa quando a base local ainda não chegou.
+
 Cadastre uma OVT ou escolha uma do catálogo. O agente registra amostra, ciclo e data da coleta. O calendário prevê novas visitas a cada 15 dias. O laboratório registra a contagem, pode solicitar revisão, corrigir e validar. Zero ovos e amostra não examinada têm tratamentos distintos.
 
 O mapa apresenta OVTs e locais de EDL, com raios de 300 e 400 metros. O contorno municipal oficial do IBGE fica disponível offline. A camada opcional de ruas OpenStreetMap exige internet. As posições estimadas são identificadas no detalhe do ponto.

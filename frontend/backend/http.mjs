@@ -6,6 +6,7 @@ import {
   FRONTEND_ROOT,
   ANALYSIS_ROOT,
   HISTORICAL_DB,
+  SINAN_DB,
   OPERATIONAL_DB,
 } from "./paths.mjs";
 import {
@@ -37,6 +38,7 @@ import {
   validateNewUser,
 } from "./auth.mjs";
 import { isDate } from "../model.mjs";
+import { arbovirusOverview } from "./arboviruses.mjs";
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -64,6 +66,7 @@ const PUBLIC_FILES = new Set([
   "ui/field-overview.mjs",
   "ui/historical-charts.mjs",
   "ui/historical-figures.mjs",
+  "ui/arboviruses.mjs",
   "ui/panels.mjs",
   "ui/map.mjs",
   "ui/api.mjs",
@@ -266,6 +269,14 @@ export function createApplication(options = {}) {
         return json(response, 200, {
           features: mapFeatures(history, getState(db, user), url.searchParams),
         });
+      }
+      if (path === "/api/arboviroses" && method === "GET") {
+        requireView(user, "arboviruses");
+        return json(
+          response,
+          200,
+          arbovirusOverview(options.sinanPath || SINAN_DB, history.readings),
+        );
       }
       if (path === "/api/station" && method === "GET") {
         requireView(user, "analysis");

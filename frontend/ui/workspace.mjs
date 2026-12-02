@@ -13,6 +13,7 @@ import { drawMap, destroyMap } from "./map.mjs";
 import { fieldOverview } from "./field-overview.mjs";
 import { historicalChart } from "./historical-charts.mjs";
 import { historicalFigure } from "./historical-figures.mjs";
+import { renderArboviruses } from "./arboviruses.mjs";
 
 const filters = {
   district: "",
@@ -48,6 +49,7 @@ export async function renderWorkspace(view, context) {
     '<p class="empty-state" role="status">Carregando os dados do ARGOS…</p>';
   const state = context.getState();
   try {
+    if (view === "arboviruses") return await renderArboviruses(container, context);
     if (view === "settings") return await settings(container, context);
     if (view === "alerts") return await alerts(container, context);
     if (view === "analysis") return await station(container, context);

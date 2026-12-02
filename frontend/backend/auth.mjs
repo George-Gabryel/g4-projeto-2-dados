@@ -20,6 +20,7 @@ export const ROLE_VIEWS = {
     "calendar",
     "reading",
     "map",
+    "arboviruses",
     "reports",
     "analysis",
     "priority",
@@ -31,6 +32,7 @@ export const ROLE_VIEWS = {
   diretoria: [
     "dashboard",
     "map",
+    "arboviruses",
     "reports",
     "analysis",
     "priority",
