@@ -1,4 +1,4 @@
-"""Consultas analíticas do ARGOS, expostas como ferramentas MCP via stdio."""
+"""Consultas agregadas de ovitrampas, EDLs e notificações do Sinan."""
 
 import json
 import os
@@ -9,15 +9,10 @@ from pathlib import Path
 from typing import Annotated, Any, Literal
 
 import psycopg
-from mcp.server.fastmcp import FastMCP
-from mcp.types import ToolAnnotations
-from psycopg.rows import dict_row
 from pydantic import Field
 
-ROOT = Path(__file__).resolve().parents[1]
-HISTORICO = ROOT / "argos-analise" / "dados" / "argos.db"
-SINAN = ROOT / "saida" / "arboviroses.db"
-SNAPSHOT = ROOT / "frontend" / "data" / "sinan-recife-2026.json"
+from .banco import HISTORICO, SINAN, SNAPSHOT, neon_leitura, sqlite_leitura
+
 DOENCAS = {
     "dengue": "arbo_dengue",
     "zika": "arbo_zika",
@@ -25,18 +20,7 @@ DOENCAS = {
 }
 ANO_SINAN = 2026
 MUNICIPIO = "Recife"
-
-mcp = FastMCP("ARGOS GeoVigilância")
-LEITURA = ToolAnnotations(
-    readOnlyHint=True, destructiveHint=False, openWorldHint=False
-)
 Distrito = Literal["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
-
-
-def sqlite_leitura(path: Path) -> sqlite3.Connection:
-    conn = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
-    conn.row_factory = sqlite3.Row
-    return conn
 
 
 def chave_bairro(nome: str | None) -> str:
@@ -56,7 +40,6 @@ def filtros_territorio(distrito: str | None, bairro: str | None) -> tuple[list[s
     return conditions, params
 
 
-@mcp.tool(annotations=LEITURA)
 def indicadores_ovt(
     distrito: Distrito | None = None,
     bairro: Annotated[str, Field(max_length=100)] | None = None,
@@ -139,7 +122,6 @@ def indicadores_ovt(
     }
 
 
-@mcp.tool(annotations=LEITURA)
 def resumo_edl(
     distrito: Distrito | None = None,
     bairro: Annotated[str, Field(max_length=100)] | None = None,
@@ -180,9 +162,7 @@ def serie_sinan(tabela: str) -> tuple[str, list[dict]]:
     neon_url = os.getenv("ARGOS_MCP_NEON_URL")
     if neon_url:
         try:
-            with psycopg.connect(neon_url, connect_timeout=4, row_factory=dict_row) as db:
-                db.read_only = True
-                db.execute("SET LOCAL statement_timeout = '4s'")
+            with neon_leitura(neon_url) as db:
                 rows = db.execute(query.format(tabela=f"public.{tabela}", p="%s", valida=""), params).fetchall()
             if rows:
                 return "Sinan · Neon/PostgreSQL", rows
@@ -200,7 +180,6 @@ def serie_sinan(tabela: str) -> tuple[str, list[dict]]:
     return "", []
 
 
-@mcp.tool(annotations=LEITURA)
 def notificacoes_sinan(
     doenca: Literal["dengue", "zika", "chikungunya"] | None = None,
     mes: Annotated[int, Field(ge=1, le=12)] | None = None,
@@ -242,7 +221,3 @@ def notificacoes_sinan(
             ]
         result.append(item)
     return {"ano": ANO_SINAN, "municipio_notificante": MUNICIPIO, "mes": mes, "dados": result}
-
-
-if __name__ == "__main__":
-    mcp.run(transport="stdio")
