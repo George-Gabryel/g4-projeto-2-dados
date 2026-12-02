@@ -1,6 +1,6 @@
 import { api, displayDate, escapeHtml as esc, number } from "./api.mjs";
 import { cards, heading } from "./panels.mjs";
-import { drawMunicipalMap } from "./map.mjs";
+import { drawArbovirusMap } from "./map.mjs";
 
 const monthFormat = new Intl.DateTimeFormat("pt-BR", {
   month: "long",
@@ -52,6 +52,18 @@ function countIn(rows, disease, metric) {
   return available.reduce((sum, row) => sum + row.sinan[disease][metric], 0);
 }
 
+function reportingLocations(reportMap, disease, metric, month) {
+  const counts = new Map();
+  for (const row of reportMap.unitRows[disease] ?? []) {
+    if (!month || row.month === month)
+      counts.set(row.code, (counts.get(row.code) || 0) + row[metric]);
+  }
+  return [...counts]
+    .filter(([, count]) => count > 0)
+    .map(([code, count]) => ({ code, count, ...reportMap.facilities[code] }))
+    .sort((a, b) => b.count - a.count);
+}
+
 export async function renderArboviruses(container, context) {
   const data = await api("/api/arboviroses");
   if (!context.isCurrent() || container.hidden) return;
@@ -79,25 +91,27 @@ export async function renderArboviruses(container, context) {
     <p class="data-note" id="arbovirus-status"></p>
     <div id="arbovirus-totals"></div>
     <section class="chart-panel">
+      <h3>Unidades notificadoras e EDLs no mapa</h3>
+      <div class="arbovirus-map-layout">
+        <div class="arbovirus-map" role="region" aria-label="Mapa de unidades notificadoras e EDLs em Recife"></div>
+        <aside class="map-explainer">
+          <h4>Como ler o mapa</h4>
+          <p><i class="legend-notification"></i> Unidades notificadoras (CNES)</p>
+          <p><i class="legend-edl"></i> Locais de EDL da base histórica</p>
+          <p id="arbovirus-map-summary" role="status"></p>
+          <p id="arbovirus-map-coverage"></p>
+          <p>O tamanho do círculo azul acompanha o total por unidade. O ponto marca o estabelecimento que notificou e a base não informa onde ocorreu a infecção.</p>
+          <p>O mês filtra as notificações. Os locais de EDL incluem posições estimadas e registros sem data. Clique em um local para ver o raio de 400 m.</p>
+        </aside>
+      </div>
+    </section>
+    <section class="chart-panel">
       <h3>Instalações de EDL × arboviroses · ${data.year}</h3>
       <div id="arbovirus-comparison"></div>
       <p>${number(data.edlCoverage.undatedSites)} locais de EDL ficaram fora da série por falta de data.
       A comparação inclui ${number(data.edlCoverage.monthOnlySites)} locais com apenas o mês conhecido.
       Cada coluna usa sua própria escala e os traços indicam falta de dados.
       A série descreve o que foi registrado em cada mês. A avaliação de eficácia exige controlar outros fatores, como sazonalidade.</p>
-    </section>
-    <section class="chart-panel">
-      <h3>Recife no mapa</h3>
-      <div class="arbovirus-map-layout">
-        <div class="arbovirus-map" role="region" aria-label="Limite municipal do Recife"></div>
-        <aside class="map-explainer">
-          <h4>Município de notificação</h4>
-          <p id="arbovirus-map-summary" role="status"></p>
-          <p id="arbovirus-edl-summary"></p>
-          <p>O recorte disponível para análise é municipal. As notificações podem incluir pessoas que moram fora de Recife.</p>
-          <button class="button secondary" type="button" data-view="map">Ver mapa de OVTs e EDLs</button>
-        </aside>
-      </div>
     </section>`;
 
   const find = (selector) => container.querySelector(selector);
@@ -130,6 +144,8 @@ export async function renderArboviruses(container, context) {
       : String(data.year);
     const indicator =
       metric === "confirmed" ? "casos confirmados" : "notificações";
+    const singularIndicator =
+      metric === "confirmed" ? "caso confirmado" : "notificação";
     const edlMonths = relevantMonths.filter((row) => row.edl !== null);
     const edlCount = edlMonths.length
       ? edlMonths.reduce((sum, row) => sum + row.edl.stations, 0)
@@ -169,16 +185,32 @@ export async function renderArboviruses(container, context) {
       " · " +
       (total === null
         ? "sem dados disponíveis"
-        : number(total) + " " + indicator);
+        : number(total) + " " + (total === 1 ? singularIndicator : indicator));
     find("#arbovirus-map-summary").textContent = mapLabel;
-    find("#arbovirus-edl-summary").textContent =
-      edlCount === null
-        ? "Instalações de EDL indisponíveis neste período."
-        : number(edlCount) +
-          " EDLs instaladas em " +
-          number(siteCount) +
-          " locais no recorte.";
-    updateMap?.(mapLabel, total !== null);
+    const locations = reportingLocations(
+      data.reportMap,
+      diseaseId,
+      metric,
+      selectedMonth,
+    );
+    const mapped = locations.reduce((sum, site) => sum + site.count, 0);
+    const coverage =
+      total === null
+        ? "Sem dados no recorte para localizar unidades."
+        : number(mapped) +
+          " de " +
+          number(total) +
+          " registros em " +
+          number(locations.length) +
+          (locations.length === 1
+            ? " unidade com posição no CNES."
+            : " unidades com posição no CNES.");
+    find("#arbovirus-map-coverage").textContent =
+      coverage +
+      " " +
+      number(data.reportMap.edlSites.length) +
+      " locais de EDL no mapa.";
+    updateMap?.(locations, { singular: singularIndicator, plural: indicator });
     find("#arbovirus-comparison").innerHTML = monthlyComparison(
       data.months,
       disease,
@@ -195,7 +227,11 @@ export async function renderArboviruses(container, context) {
   renderSelection();
   const mapElement = find(".arbovirus-map");
   try {
-    updateMap = await drawMunicipalMap(mapElement, context.isCurrent);
+    updateMap = await drawArbovirusMap(
+      mapElement,
+      data.reportMap.edlSites,
+      context.isCurrent,
+    );
     if (updateMap) renderSelection();
   } catch {
     if (!context.isCurrent() || !mapElement.isConnected) return;

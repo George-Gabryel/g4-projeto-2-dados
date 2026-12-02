@@ -75,6 +75,7 @@ const PUBLIC_FILES = new Set([
   "ui/operations.mjs",
   "ui/forms.mjs",
   "assets/recife.geojson",
+  "assets/recife-rpa-wgs84.geojson",
 ]);
 
 function json(response, status, data, headers = {}) {

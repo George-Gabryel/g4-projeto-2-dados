@@ -392,18 +392,26 @@ td small {
 }
 .arbovirus-map-layout {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(230px, 310px);
   gap: 16px;
 }
 .arbovirus-map {
-  height: 380px;
-  background: #0e2a3b;
+  height: 550px;
+  background: #cadee5;
   border: 1px solid var(--line);
   border-radius: 10px;
   z-index: 1;
 }
 .arbovirus-map-layout h4 {
   margin: 0 0 12px;
+}
+.legend-notification {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: #4b96ef;
 }
 .arbovirus-table th[scope="row"] {
   text-transform: capitalize;
@@ -425,7 +433,7 @@ td small {
     grid-template-columns: minmax(0, 1fr);
   }
   .arbovirus-map {
-    height: 300px;
+    height: 390px;
   }
 }
 #geographic-map {

@@ -3,30 +3,127 @@ import { api, escapeHtml as esc, number, displayDate } from "./api.mjs";
 let currentMap;
 const ibgeAttribution =
   'Contorno municipal <a href="https://servicodados.ibge.gov.br/api/v3/malhas/municipios/2611606?formato=application/vnd.geo+json&qualidade=minima" target="_blank" rel="noopener">IBGE</a>';
+const recifeAttribution =
+  'Limites das RPAs <a href="https://dados.recife.pe.gov.br/dataset/mapas-de-limites-e-divisoes-territoriais/resource/44682388-5a26-4190-9138-fd72a1048de1" target="_blank" rel="noopener">Prefeitura do Recife</a>';
 
 export function destroyMap() {
   currentMap?.remove();
   currentMap = null;
 }
 
-export async function drawMunicipalMap(element, isCurrent) {
+function streetTiles() {
+  return window.L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap contributors",
+  });
+}
+
+export async function drawArbovirusMap(element, sites, isCurrent) {
   if (!window.L) throw new Error("O componente de mapa não carregou.");
-  const geometry = await api("/assets/recife.geojson");
-  if (!isCurrent() || !element.isConnected || element.closest("[hidden]")) return;
+  const geometry = await api("/assets/recife-rpa-wgs84.geojson");
+  if (!isCurrent() || !element.isConnected || element.closest("[hidden]"))
+    return;
 
   const map = window.L.map(element, { scrollWheelZoom: false });
   currentMap = map;
   const boundary = window.L.geoJSON(geometry, {
-    style: { color: "#6b95ad", weight: 2, fillOpacity: 0.65 },
+    style: {
+      color: "#568399",
+      weight: 2,
+      fillColor: "#cadee5",
+      fillOpacity: 0.14,
+    },
+    interactive: false,
   }).addTo(map);
-  map.attributionControl.addAttribution(ibgeAttribution);
-  map.fitBounds(boundary.getBounds(), { padding: [18, 18] });
-  const summary = document.createElement("p");
-  boundary.bindPopup(summary);
+  map.attributionControl.addAttribution(recifeAttribution);
+  map.fitBounds(boundary.getBounds(), { padding: [18, 18], maxZoom: 14 });
 
-  return (label, hasData) => {
-    summary.textContent = label;
-    boundary.setStyle({ fillColor: hasData ? "#1bbcae" : "#47677d" });
+  const streets = streetTiles().addTo(map);
+  let tileErrors = 0;
+  streets.on("tileerror", () => {
+    if (++tileErrors === 3 && map.hasLayer(streets)) map.removeLayer(streets);
+  });
+  const edls = window.L.layerGroup().addTo(map);
+  const radiusLayer = window.L.layerGroup().addTo(map);
+  const units = window.L.layerGroup().addTo(map);
+  for (const row of sites) {
+    const point = [row.latitude, row.longitude];
+    const marker = window.L.circleMarker(point, {
+      className: "arbovirus-edl-point",
+      radius: 4.5,
+      color: "#805218",
+      fillColor: "#f6b85c",
+      weight: 1.1,
+      fillOpacity: 0.88,
+    }).addTo(edls);
+    const date =
+      row.datePrecision === "mes"
+        ? String(row.installedOn).slice(0, 7).split("-").reverse().join("/")
+        : displayDate(row.installedOn);
+    marker.bindPopup(
+      '<div class="map-popup"><strong>' +
+        esc(row.name) +
+        "</strong><p>" +
+        esc(row.neighborhood) +
+        " · " +
+        number(row.quantity) +
+        " EDLs</p><p>Instalação: " +
+        esc(date) +
+        "</p>" +
+        (row.estimated ? "<p>Posição estimada por endereço</p>" : "") +
+        "</div>",
+    );
+    marker.on("popupopen", () => {
+      radiusLayer.clearLayers();
+      window.L.circle(point, {
+        radius: 400,
+        interactive: false,
+        color: "#bd7824",
+        weight: 2,
+        dashArray: "5 5",
+        fillOpacity: 0.06,
+      }).addTo(radiusLayer);
+    });
+    marker.on("popupclose", () => radiusLayer.clearLayers());
+  }
+  map.on("overlayremove", (event) => {
+    if (event.layer === edls) radiusLayer.clearLayers();
+  });
+  window.L.control
+    .layers(
+      {},
+      {
+        "Ruas · OpenStreetMap": streets,
+        "Locais de EDL": edls,
+        "Unidades notificadoras": units,
+      },
+    )
+    .addTo(map);
+
+  return (locations, indicator) => {
+    units.clearLayers();
+    for (const site of locations) {
+      window.L.circleMarker([site.latitude, site.longitude], {
+        className: "arbovirus-unit-point",
+        radius: Math.min(30, 6 + Math.sqrt(site.count)),
+        color: "#164b8c",
+        fillColor: "#4b96ef",
+        weight: 2,
+        fillOpacity: 0.74,
+      })
+        .bindPopup(
+          '<div class="map-popup"><strong>' +
+            esc(site.name) +
+            "</strong><p>Unidade notificadora · CNES " +
+            esc(site.code) +
+            "</p><p>" +
+            number(site.count) +
+            " " +
+            esc(site.count === 1 ? indicator.singular : indicator.plural) +
+            "</p></div>",
+        )
+        .addTo(units);
+    }
   };
 }
 
@@ -53,13 +150,7 @@ export async function drawMap(container, filters, onSelectStation) {
     interactive: false,
   }).addTo(map);
   map.attributionControl.addAttribution(ibgeAttribution);
-  const tiles = window.L.tileLayer(
-    "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-    {
-      maxZoom: 19,
-      attribution: "&copy; OpenStreetMap contributors",
-    },
-  );
+  const tiles = streetTiles();
   let tileErrors = 0;
   tiles.on("tileerror", () => {
     if (tileErrors > 2) {

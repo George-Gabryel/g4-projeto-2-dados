@@ -1,10 +1,12 @@
 import { createHash } from "node:crypto";
-import { mkdir, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isDate } from "../model.mjs";
+import { fetchFacilities } from "./cnes.mjs";
 import {
   diseases,
+  cnesApi,
   sinanApi,
   sinanCity,
   sinanCityCode,
@@ -53,6 +55,7 @@ function recordKey(row) {
 async function summarize(disease) {
   const keys = new Set();
   const monthly = new Map();
+  const byFacility = new Map();
   let through = null;
   let omittedDates = 0;
   for (let page = 1; page <= maxPages; page++) {
@@ -79,9 +82,22 @@ async function summarize(disease) {
       if (!monthly.has(month))
         monthly.set(month, { month, notified: 0, confirmed: 0 });
       const totals = monthly.get(month);
+      const confirmed = disease.confirmed.includes(Number(row.classi_fin))
+        ? 1
+        : 0;
       totals.notified++;
-      if (disease.confirmed.includes(Number(row.classi_fin)))
-        totals.confirmed++;
+      totals.confirmed += confirmed;
+      const code = String(row.id_unidade ?? "")
+        .trim()
+        .padStart(7, "0");
+      if (/^\d{7}$/.test(code) && code !== "0000000") {
+        const unitMonth = code + ":" + month;
+        if (!byFacility.has(unitMonth))
+          byFacility.set(unitMonth, { code, month, notified: 0, confirmed: 0 });
+        const unitTotals = byFacility.get(unitMonth);
+        unitTotals.notified++;
+        unitTotals.confirmed += confirmed;
+      }
     }
     if (rows.length && keys.size === before)
       throw new Error(
@@ -99,6 +115,9 @@ async function summarize(disease) {
       return {
         through,
         omittedDates,
+        byFacility: [...byFacility.entries()]
+          .sort(([a], [b]) => a.localeCompare(b))
+          .map(([, row]) => row),
         months: [...monthly.values()].sort((a, b) =>
           a.month.localeCompare(b.month),
         ),
@@ -114,12 +133,25 @@ async function summarize(disease) {
 const series = await Promise.all(
   diseases.map(async (disease) => [disease.id, await summarize(disease)]),
 );
+const codes = [
+  ...new Set(
+    series.flatMap(([, disease]) =>
+      disease.byFacility.map((unit) => unit.code),
+    ),
+  ),
+].sort();
+const previous = await readFile(destination, "utf8")
+  .then(JSON.parse)
+  .catch(() => ({}));
+const facilities = await fetchFacilities(codes, previous.facilities);
 const snapshot = {
   year: sinanYear,
   city: sinanCity,
   municipalityCode: sinanCityCode,
   capturedAt: new Date().toISOString(),
   source: sinanApi,
+  coordinateSource: cnesApi,
+  facilities,
   diseases: Object.fromEntries(series),
 };
 await mkdir(dirname(destination), { recursive: true });

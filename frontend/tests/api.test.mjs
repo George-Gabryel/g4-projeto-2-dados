@@ -141,6 +141,8 @@ test("API integrada preserva histórico, autentica perfis e persiste o fluxo cam
         assert.equal(initial.months[8].edl, null);
         assert.equal(initial.edlCoverage.undatedSites, 176);
         assert.equal(initial.edlCoverage.monthOnlySites, 22);
+        assert.equal(initial.reportMap.edlSites.length, 372);
+        assert.ok(initial.reportMap.edlSites.some((row) => row.estimated));
 
         writeFileSync(
           sinanSnapshotPath,
@@ -149,10 +151,47 @@ test("API integrada preserva histórico, autentica perfis e persiste o fluxo cam
             city: "Recife",
             year: 2026,
             capturedAt: "2026-12-02T03:00:00Z",
+            facilities: {
+              "0000123": {
+                name: "Unidade Teste",
+                latitude: -8.05,
+                longitude: -34.9,
+              },
+              "0000124": {
+                name: "Unidade sem posição",
+                latitude: null,
+                longitude: null,
+              },
+              "0000125": {
+                name: "Unidade fora da cidade",
+                latitude: -8.023,
+                longitude: -34.823,
+              },
+            },
             diseases: {
               dengue: {
                 through: "2026-02-06",
                 months: [{ month: "2026-02", notified: 11, confirmed: 7 }],
+                byFacility: [
+                  {
+                    code: "0000123",
+                    month: "2026-02",
+                    notified: 5,
+                    confirmed: 4,
+                  },
+                  {
+                    code: "0000124",
+                    month: "2026-02",
+                    notified: 5,
+                    confirmed: 3,
+                  },
+                  {
+                    code: "0000125",
+                    month: "2026-02",
+                    notified: 1,
+                    confirmed: 0,
+                  },
+                ],
               },
               zika: { through: null, months: [] },
               chikungunya: { through: null, months: [] },
@@ -167,21 +206,26 @@ test("API integrada preserva histórico, autentica perfis e persiste o fluxo cam
           confirmed: 7,
         });
         assert.equal(snapshot.months[11].sinan.dengue, null);
+        assert.deepEqual(snapshot.reportMap.unitRows.dengue, [
+          { code: "0000123", month: "2026-02", notified: 5, confirmed: 4 },
+        ]);
+        assert.equal(snapshot.reportMap.facilities["0000124"], undefined);
+        assert.equal(snapshot.reportMap.facilities["0000125"], undefined);
 
         const db = new DatabaseSync(sinanPath);
         db.exec(`
         CREATE TABLE arbo_dengue (
           nu_ano INTEGER, municipio_notificacao TEXT, dt_notific TEXT,
-          caso_confirmado INTEGER, dado_individual TEXT
+          caso_confirmado INTEGER, dado_individual TEXT, unidade_notificadora TEXT
         );
         CREATE TABLE arbo_zika AS SELECT * FROM arbo_dengue WHERE 0;
         INSERT INTO arbo_dengue VALUES
-          (2026,'Recife','2026-02-01',1,'identificador-ficticio'),
-          (2026,'Recife','2026-02-04',0,'identificador-ficticio'),
-          (2026,'Recife','2026-03-04',0,'identificador-ficticio'),
-          (2026,'Recife','2026-02-30',1,'identificador-ficticio'),
-          (2026,'Olinda','2026-02-05',1,'identificador-ficticio'),
-          (2025,'Recife','2025-02-04',1,'identificador-ficticio');
+          (2026,'Recife','2026-02-01',1,'identificador-ficticio','Unidade   TESTE'),
+          (2026,'Recife','2026-02-04',0,'identificador-ficticio',NULL),
+          (2026,'Recife','2026-03-04',0,'identificador-ficticio','0000123'),
+          (2026,'Recife','2026-02-30',1,'identificador-ficticio','0000123'),
+          (2026,'Olinda','2026-02-05',1,'identificador-ficticio','0000123'),
+          (2025,'Recife','2025-02-04',1,'identificador-ficticio','0000123');
       `);
         db.close();
         const before = hash(sinanPath);
@@ -199,6 +243,10 @@ test("API integrada preserva histórico, autentica perfis e persiste o fluxo cam
           confirmed: 0,
         });
         assert.equal(data.months[3].sinan.dengue, null);
+        assert.deepEqual(data.reportMap.unitRows.dengue, [
+          { code: "0000123", month: "2026-02", notified: 1, confirmed: 1 },
+          { code: "0000123", month: "2026-03", notified: 1, confirmed: 0 },
+        ]);
         assert.equal(
           data.diseases.find((row) => row.id === "zika").coverage,
           "empty",
