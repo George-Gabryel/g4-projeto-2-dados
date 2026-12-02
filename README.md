@@ -8,7 +8,7 @@ O repositório tem três partes independentes:
 
 | Parte | Pasta | O que faz |
 | --- | --- | --- |
-| **Pipeline ETL** | `main.py`, `src/` | Baixa as planilhas da GEVACZ de um bucket S3, limpa os dados e grava em SQLite (e, se configurado, no Postgres do Neon) |
+| **Pipeline ETL** | `main.py`, `flows.py`, `src/` | Baixa as planilhas da GEVACZ de um bucket S3 e as notificações de arboviroses da API do Ministério da Saúde, limpa os dados e grava no Postgres do Neon (com backup em SQLite). Orquestrado pelo Prefect |
 | **Análise** | `argos-analise/` | Lê o banco já limpo e gera as tabelas de análise, o modelo dimensional e os gráficos (PNG, HTML com filtros e R) |
 | **Frontend** | `frontend/` | Protótipo web para cadastrar OVT e EDL, registrar coletas e contagens de ovos |
 
@@ -22,7 +22,7 @@ planilhas .xlsx (bucket S3 do Neon)
    DataFrames limpos
         │  src/load.py + src/sqlite_schema.py
         ▼
- saida/*.db (SQLite)  ──►  Neon/Postgres (opcional)
+ Neon/Postgres (principal)  ──►  saida/*.db (SQLite, backup)
         │
         ▼
  argos-analise/gerar_tabelas.py  ──►  CSV · Excel · gráficos PNG/PDF · HTML com filtros
@@ -34,7 +34,7 @@ planilhas .xlsx (bucket S3 do Neon)
 
 ### Como funciona
 
-`main.py` executa três cargas em sequência. Cada uma segue o caminho **extrair → transformar → carregar**:
+O pipeline tem duas partes, orquestradas pelo Prefect (ver [Orquestração](#orquestração-com-prefect)): as **planilhas** da GEVACZ e as **arboviroses** (seção [1.1](#11-arboviroses-zika-dengue-e-chikungunya)). As planilhas estão em `src/planilhas.py`, em três cargas que seguem o caminho **extrair → transformar → carregar**:
 
 | Função | Planilha de origem | Banco gerado | Tabelas |
 | --- | --- | --- | --- |
@@ -69,10 +69,89 @@ Em seguida, cada planilha tem seu transformador:
 
 #### `src/sqlite_schema.py` e `src/load.py`: carga
 - `sqlite_schema.py` contém o DDL de cada tabela, com chaves, `CHECK`, `UNIQUE` e índices.
-- `carregar()` **recria a tabela a cada execução**, porque a planilha é a fonte da verdade. Assim, rodar o pipeline de novo substitui os dados em vez de duplicá-los. O `DROP` + `CREATE` + `INSERT` acontecem numa única transação: se algo falhar, a versão anterior da tabela é mantida.
-- Depois do SQLite, a mesma tabela é gravada no **Neon (Postgres)**. `para_postgres()` converte o DDL (`AUTOINCREMENT` → `IDENTITY`, `REAL` → `DOUBLE PRECISION`). Sem `NEON_DB` no `.env`, ou se o Neon falhar, o programa mostra só um aviso e o SQLite continua valendo.
+- `carregar_neon_com_backup()` **recria a tabela a cada execução**, porque a planilha é a fonte da verdade. Assim, rodar o pipeline de novo substitui os dados em vez de duplicá-los. O `DROP` + `CREATE` + `INSERT` acontecem numa única transação: se algo falhar, a versão anterior da tabela é mantida.
+- O **Neon (Postgres) é o destino principal** (`carregar_neon_com_backup()`): a tabela é recriada lá primeiro, numa transação, e uma falha interrompe a carga (a versão anterior no Neon é mantida). Depois, a mesma tabela é copiada para o SQLite em `saida/`, que serve só de backup; uma falha no backup gera apenas um aviso.
+- `para_postgres()` converte o DDL (`AUTOINCREMENT` → `IDENTITY`, `REAL` → `DOUBLE PRECISION`). A inserção usa os tipos das colunas da tabela criada no Neon, e não os inferidos pelo pandas, para que colunas inteiramente vazias não sejam enviadas como texto.
 
 O arquivo `dados/alteracoes_planilhas_2026-10-27.csv` registra as correções feitas à mão nas planilhas originais (célula, valor antigo, valor novo e motivo).
+
+### 1.1 Arboviroses (zika, dengue e chikungunya)
+
+Notificações do Sinan de 2026 em Recife, vindas da [API de Dados Abertos do Ministério da Saúde](https://apidadosabertos.saude.gov.br) (`/arboviroses/zikavirus`, `/dengue`, `/chikungunya`, com `nu_ano=2026`, `id_municip=261160` e `limit=100`).
+
+```
+APIs do Ministério da Saúde ──► MongoDB Atlas (bruto) ──► Neon/Postgres (transformado) + saida/arboviroses.db (backup)
+          │ src/arboviroses.py              │ src/arbo_transform.py
+          │ IBGE (UFs, municípios) e CNES (unidades) ──► coleções ref_* no Mongo
+```
+
+| Arquivo | O que faz |
+| --- | --- |
+| `src/mongo.py` | Conexão com o MongoDB Atlas (`colecao()`, `testar_conexao()`) |
+| `src/arboviroses.py` | **Extração.** Cada doença vira uma coleção no Mongo. Na primeira execução busca as páginas 1 a 5; depois, as 5 seguintes, a partir do controle em `controle_extracao`. O `_id` é um hash do registro, então repetir uma página não duplica nada. Também guarda as referências do IBGE (`ref_ibge_ufs`, `ref_ibge_municipios`) e do CNES (`ref_cnes_unidades`, só as unidades ainda não consultadas) |
+| `src/arbo_transform.py` | **Transformação e carga.** Uma tabela por API (`arbo_zika`, `arbo_dengue`, `arbo_chikungunya`). Decodifica os campos conforme os dicionários em `dados/dic_dados_*.pdf` (código + descrição), troca o `id_agravo` pela descrição da CID-10 (`dados/CID10CSV/`) e os códigos de localização pelos nomes. Notificação e residência mostram só Pernambuco/Recife (o resto vira "Outra UF"/"Outro Município"); o local de infecção mostra o nome real. Grava no Neon e copia para o SQLite |
+
+As colunas de cada tabela estão em `ARBO_COLUNAS` (`src/sqlite_schema.py`). Dengue e chikungunya usam a mesma ficha do Sinan e têm as mesmas colunas.
+
+### Orquestração com Prefect
+
+`flows.py` define os flows:
+
+| Flow | O que faz | Agendamento (`python flows.py agendar`) |
+| --- | --- | --- |
+| `pipeline-arboviroses` | Extrai as 3 APIs e o IBGE em paralelo, depois o CNES, depois transforma e carrega cada doença | todo dia às 06:00 (`CRON_ARBOVIROSES`) |
+| `pipeline-planilhas` | As 3 planilhas, em paralelo | todo dia às 05:00 (`CRON_PLANILHAS`) |
+| `pipeline-completo` | Os dois acima; a falha de um não impede o outro | manual |
+
+- As tasks repetem até 2 vezes erros passageiros (rede, API fora do ar). Erro de configuração (variável faltando no `.env`) ou planilha inexistente falha na hora, sem repetir.
+- Se a extração de uma doença falhar, a transformação roda mesmo assim com o que já está no Mongo, e o flow termina como falho para avisar.
+
+```bash
+python flows.py                 # pipeline completo, uma vez (o mesmo que python main.py)
+python flows.py arboviroses     # só um flow: arboviroses | planilhas | completo
+python flows.py agendar         # sobe o agendador; fica rodando
+```
+
+Sem configuração, o Prefect sobe um servidor temporário a cada execução. Para acompanhar as execuções na interface e manter o agendador estável, rode um servidor dedicado num terminal à parte e aponte o projeto para ele:
+
+```bash
+prefect server start                                    # interface em http://127.0.0.1:4200
+prefect config set PREFECT_API_URL=http://127.0.0.1:4200/api
+python flows.py agendar
+```
+
+### Logs de falhas
+
+`src/logs.py` grava em `./logs` tudo o que deu errado durante o pipeline. O arquivo tem o **nome do arquivo de código onde o erro aconteceu e a data**: `logs/extract_2026-12-01.log`, `logs/arboviroses_2026-12-01.log` etc. Erros do mesmo arquivo no mesmo dia vão para o mesmo log, um bloco por ocorrência:
+
+```
+[2026-12-01 21:40:33] ERRO | extract.py:24 em _baixar()
+Contexto: planilha_edl_por_ds()
+RuntimeError: S3_BUCKET não definido no .env (ex.: S3_BUCKET=projeto-gevacz)
+Traceback (most recent call last):
+  ...
+--------------------------------------------------------------------------------
+```
+
+- **ERRO**: falhas que interrompem uma etapa. Toda task e todo flow do Prefect usam o decorador `@registrar_erros`, então cada tentativa que falha é registrada. Quando o erro acontece dentro de uma biblioteca (ex.: timeout no `requests`), o log aponta para a linha do projeto que a chamou.
+- **AVISO**: problemas que não param o pipeline, como uma tentativa de requisição que falhou e foi repetida, unidade não encontrada no CNES, código da CID-10 desconhecido, campo novo da API que ainda não vira coluna ou falha no backup em SQLite.
+- Uma execução sem problemas não cria nenhum arquivo. Os horários seguem o fuso de Recife, e a pasta `logs/` está no `.gitignore`.
+
+Para registrar erros em código novo:
+
+```python
+from src.logs import registrar_erro, registrar_aviso, registrar_erros
+
+@registrar_erros                       # grava qualquer erro da função e o relança
+def minha_etapa(): ...
+
+try:
+    ...
+except Exception as erro:
+    registrar_erro(erro, "o que estava sendo feito")   # grava e segue
+
+registrar_aviso("algo que merece atenção")
+```
 
 ### Como executar
 
@@ -83,7 +162,7 @@ python -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env               # preencha as variáveis abaixo
-python main.py
+python main.py                     # roda o pipeline completo (planilhas + arboviroses) pelo Prefect
 ```
 
 Variáveis do `.env`:
@@ -92,7 +171,9 @@ Variáveis do `.env`:
 | --- | --- | --- |
 | `AWS_ENDPOINT_URL_S3`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION` | sim | Acesso ao Object Storage do Neon |
 | `S3_BUCKET` | sim | Bucket que contém a pasta `Dados_2026/` |
-| `NEON_DB` | não | URL do Postgres (`postgres://…`). Sem ela, a carga vai só para o SQLite |
+| `NEON_DB` | sim | URL do Postgres (`postgres://…`). É o destino principal das cargas; sem ela, as cargas falham |
+| `MONGODB_URI`, `MONGODB_DB` | sim para arboviroses | Conexão com o MongoDB Atlas (camada bruta das APIs). Na falta, o código usa o `atlas-credentials.env` |
+| `CRON_ARBOVIROSES`, `CRON_PLANILHAS` | não | Horários do agendador do Prefect (cron, fuso de Recife). Padrão: 06:00 e 05:00 |
 
 Saída esperada (uma linha por aba):
 
@@ -137,13 +218,13 @@ import pandas as pd, sqlite3
 import src.load as load, src.sqlite_schema as schema
 df = pd.DataFrame([{'ds':'I','bairro':'A','locais':1,'edls':2}])
 db = Path('saida/teste.db')
-print(load.carregar(df, db, 'resumo', schema.criar_tabela_resumo_bairro('resumo')))  # 1
-print(load.carregar(df, db, 'resumo', schema.criar_tabela_resumo_bairro('resumo')))  # 1 de novo: não duplica
+print(load.carregar_sqlite(df, db, 'resumo', schema.criar_tabela_resumo_bairro('resumo')))  # 1
+print(load.carregar_sqlite(df, db, 'resumo', schema.criar_tabela_resumo_bairro('resumo')))  # 1 de novo: não duplica
 "
 rm saida/teste.db
 ```
 
-Sem `NEON_DB` definido, o teste mostra antes `Aviso: NEON_DB não definido no .env, gravando só no SQLite`. Isso é esperado.
+O teste usa só o SQLite (`carregar_sqlite`), então não grava nada no Neon.
 
 Depois de rodar o `main.py`, confira os bancos com `sqlite3 saida/total_ovt.db ".tables"` ou num visualizador como o DB Browser for SQLite.
 

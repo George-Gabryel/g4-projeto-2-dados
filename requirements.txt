@@ -7,10 +7,13 @@ jmespath==1.1.0
 numpy==2.5.4
 openpyxl==3.1.5
 pandas==3.0.6
+prefect==3.9.6
 psycopg==3.3.6
 psycopg-binary==3.3.6
 python-dateutil==2.9.0.post0
+requests==2.34.2
 python-dotenv==1.2.4
+pymongo[srv]==4.20.2
 psycopg[binary]==3.3.6
 s3transfer==0.19.3
 six==1.17.0

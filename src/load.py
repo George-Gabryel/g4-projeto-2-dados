@@ -3,10 +3,12 @@ import re
 import pandas as pd
 from dotenv import load_dotenv
 from functools import cache
-from sqlalchemy import create_engine, text
+from sqlalchemy import MetaData, Table, create_engine, text
 from contextlib import closing
 from pathlib import Path
 import sqlite3
+
+from src.logs import registrar_erro
 
 load_dotenv()
 
@@ -14,10 +16,9 @@ load_dotenv()
 @cache
 def _engine_neon():
     """Engine do Neon criada uma única vez, só quando precisar. Sem NEON_DB no
-    .env retorna None e a carga fica só no SQLite."""
+    .env retorna None (e carregar_neon_com_backup lança o erro)."""
     banco_url = os.getenv("NEON_DB")
     if not banco_url:
-        print("Aviso: NEON_DB não definido no .env, gravando só no SQLite")
         return None
     # postgresql:// faria o SQLAlchemy procurar o psycopg2; usamos o psycopg 3
     banco_url = re.sub(r"^postgres(ql)?://", "postgresql+psycopg://", banco_url)
@@ -31,31 +32,54 @@ def para_postgres(SCHEMA: str) -> str:
     return re.sub(r"\bREAL\b", "DOUBLE PRECISION", SCHEMA)
 
 
-def carregar(df: pd.DataFrame, caminho_db: Path, tabela: str, SCHEMA) -> int:
-    """Recria a tabela a partir do df. A planilha é a fonte da verdade, então
-    rodar de novo substitui os dados em vez de duplicá-los. Tudo acontece numa
-    única transação: se a inserção falhar, a tabela anterior é preservada.
-    Depois do SQLite, grava a mesma tabela no Neon; uma falha lá só gera aviso."""
+def carregar_neon_com_backup(df: pd.DataFrame, caminho_db: Path, tabela: str, SCHEMA) -> int:
+    """Recria a tabela a partir do df: a fonte (planilha ou Mongo) é a fonte da
+    verdade, então rodar de novo substitui os dados em vez de duplicá-los.
+
+    Neon como destino principal e SQLite como backup. Recria a tabela no
+    Neon numa única transação; se falhar, lança o erro (a tabela anterior no
+    Neon é preservada e o backup não é sobrescrito). Depois grava a mesma
+    tabela no SQLite; uma falha no backup só gera aviso."""
+    total = carregar_neon(df, tabela, SCHEMA)
+    if total is None:
+        raise RuntimeError("NEON_DB não definido no .env: o Neon é o destino principal desta carga")
+
+    try:
+        carregar_sqlite(df, caminho_db, tabela, SCHEMA)
+    except Exception as erro:
+        print(f"Aviso: falha ao gravar o backup de '{tabela}' no SQLite ({caminho_db}): {erro}")
+        registrar_erro(erro, f"backup da tabela '{tabela}' no SQLite ({caminho_db})")
+
+    return total
+
+
+def carregar_sqlite(df: pd.DataFrame, caminho_db: Path, tabela: str, SCHEMA) -> int:
+    """Recria a tabela no SQLite numa única transação."""
     caminho_db.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(caminho_db)) as conexao:
         with conexao:
             conexao.executescript(f"BEGIN; DROP TABLE IF EXISTS {tabela}; {SCHEMA}")
             df.to_sql(tabela, conexao, if_exists="append", index=False)
-        total = conexao.execute(f"SELECT COUNT(*) FROM {tabela}").fetchone()[0]
+        return conexao.execute(f"SELECT COUNT(*) FROM {tabela}").fetchone()[0]
 
-    try:
-        total_neon = carregar_neon(df, tabela, SCHEMA)
-        if total_neon is not None:
-            print(f"Tabela '{tabela}' agora tem {total_neon} registros no Neon")
-    except Exception as erro:
-        print(f"Aviso: falha ao gravar '{tabela}' no Neon: {erro}")
 
-    return total
+LINHAS_POR_LOTE = 1000
+
+
+def _registros(df: pd.DataFrame) -> list[dict]:
+    """Linhas do df como dicionários de tipos Python puros (int, float, str),
+    com NaN/NA/NaT virando None, que é o que o driver do Postgres aceita."""
+    limpo = df.astype(object).where(df.notna(), None)
+    return limpo.to_dict("records")
 
 
 def carregar_neon(df: pd.DataFrame, tabela: str, SCHEMA) -> int | None:
     """Mesma lógica do SQLite: recria a tabela numa única transação (o Postgres
-    também desfaz DROP/CREATE se algo falhar)."""
+    também desfaz DROP/CREATE se algo falhar).
+
+    A inserção usa os tipos da tabela recém-criada no Neon, e não os que o
+    pandas infere do DataFrame: uma coluna inteira vazia (ex.: tamanho_m2 numa
+    aba sem nenhum tamanho preenchido) viraria texto e o Postgres recusaria."""
     engine = _engine_neon()
     if engine is None:
         return None
@@ -64,5 +88,8 @@ def carregar_neon(df: pd.DataFrame, tabela: str, SCHEMA) -> int | None:
         for comando in para_postgres(SCHEMA).split(";"):
             if comando.strip():
                 conexao.execute(text(comando))
-        df.to_sql(tabela, conexao, if_exists="append", index=False, method="multi", chunksize=1000)
+        destino = Table(tabela, MetaData(), autoload_with=conexao)
+        registros = _registros(df)
+        for inicio in range(0, len(registros), LINHAS_POR_LOTE):
+            conexao.execute(destino.insert(), registros[inicio:inicio + LINHAS_POR_LOTE])
         return conexao.execute(text(f"SELECT COUNT(*) FROM {tabela}")).scalar()

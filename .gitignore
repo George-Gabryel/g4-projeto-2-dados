@@ -9,6 +9,13 @@ __pycache__/
 total_ovt.db
 edl_por_ds.db
 georreferenciamento_ovt.db
+arboviroses.db
 Georreferenciamento OVT 2026 ATUALIZAÇÃO.xlsx
 TOTAL DE EDL POR DS.xlsx
 Total Ovtrampas.xlsx
+
+# Credenciais geradas pelo MongoDB Atlas
+atlas-credentials.env
+
+# Logs de falhas do pipeline (src/logs.py)
+logs/
