@@ -5,6 +5,7 @@ const iconPaths = {
     '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
   map: '<path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2V5Zm6-2v16m6-14v16"/>',
   chart: '<path d="M4 3v18h17M8 16v-5m5 5V7m5 9V4"/>',
+  chat: '<path d="M20 5H4v12h4v4l5-4h7V5ZM8 9h8m-8 4h5"/>',
   analysis:
     '<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M6 12l3-4 3 2 2-4"/>',
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/>',

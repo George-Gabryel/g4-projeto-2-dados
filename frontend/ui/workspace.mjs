@@ -14,6 +14,7 @@ import { fieldOverview } from "./field-overview.mjs";
 import { historicalChart } from "./historical-charts.mjs";
 import { historicalFigure } from "./historical-figures.mjs";
 import { renderArboviruses } from "./arboviruses.mjs";
+import { renderAssistant } from "./assistant.mjs";
 
 const filters = {
   district: "",
@@ -50,6 +51,7 @@ export async function renderWorkspace(view, context) {
   const state = context.getState();
   try {
     if (view === "arboviruses") return await renderArboviruses(container, context);
+    if (view === "assistant") return renderAssistant(container, context);
     if (view === "settings") return await settings(container, context);
     if (view === "alerts") return await alerts(container, context);
     if (view === "analysis") return await station(container, context);

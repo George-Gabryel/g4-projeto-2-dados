@@ -164,6 +164,115 @@ td small {
   margin: 0;
   max-width: 75ch;
 }
+.assistant-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(210px, 270px);
+  gap: 24px;
+  align-items: start;
+}
+.assistant-thread {
+  min-width: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.assistant-log {
+  min-height: 240px;
+  max-height: min(52vh, 520px);
+  padding: 18px 24px;
+  overflow: auto;
+}
+.assistant-empty,
+.assistant-status,
+.assistant-message small {
+  color: var(--muted);
+}
+.assistant-empty {
+  margin: 6px 0;
+}
+.assistant-message {
+  max-width: 72ch;
+  padding-block: 12px;
+  overflow-wrap: anywhere;
+}
+.assistant-message + .assistant-message {
+  border-top: 1px solid var(--line);
+}
+.assistant-message[data-role="assistant"] strong {
+  color: var(--accent);
+}
+.assistant-message p {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+}
+.assistant-message small {
+  display: block;
+  margin-top: 10px;
+}
+.assistant-form {
+  border-top: 1px solid var(--line);
+  padding: 16px 24px;
+}
+.assistant-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: end;
+  margin-top: 6px;
+}
+.assistant-composer textarea {
+  width: 100%;
+  resize: vertical;
+}
+.assistant-composer button,
+#assistant-reset {
+  min-height: 44px;
+}
+.assistant-composer button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.assistant-composer button:disabled,
+#assistant-reset:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.assistant-status {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+.assistant-examples h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+.assistant-examples button {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 0;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.assistant-examples button:hover {
+  color: var(--accent);
+}
+@media (max-width: 780px) {
+  .assistant-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .assistant-log {
+    min-height: 140px;
+  }
+  .assistant-form,
+  .assistant-log {
+    padding-inline: 14px;
+  }
+}
 .area-filters {
   display: flex;
   align-items: end;
