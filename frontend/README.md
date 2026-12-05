@@ -20,7 +20,17 @@ A tela de acesso oferece contas de demonstração no servidor local. Gestão ace
 
 A conta administrativa inicial é admin@argos.local. A senha é gerada e exibida no terminal na primeira execução. Para escolher a senha antes da criação do banco, copie .env.example para .env e defina ARGOS_ADMIN_PASSWORD com pelo menos 12 caracteres. A gestão cria contas em Configurações. Uma conta cadastrada pode alterar a própria senha.
 
-As permissões são verificadas na API. Contas de demonstração são habilitadas somente com o servidor vinculado a loopback e ARGOS_ALLOW_DEMO diferente de false.
+As permissões são verificadas na API. Contas de demonstração são habilitadas com o servidor vinculado a loopback, ou em qualquer endereço com ARGOS_PUBLIC_DEMO=true, desde que ARGOS_ALLOW_DEMO seja diferente de false. Fora do loopback, as contas de demonstração não criam usuários.
+
+## Publicar no Render
+
+O arquivo [`render.yaml`](../render.yaml), na raiz, descreve o serviço. Para publicar:
+
+1. Em [render.com](https://render.com), entre com o GitHub e escolha **New → Blueprint**.
+2. Selecione o repositório e a branch. O Render lê o `render.yaml` e pede o valor de `ARGOS_ADMIN_PASSWORD` (mínimo de 12 caracteres).
+3. Confirme. O link fica em `https://argos-xxxx.onrender.com`, e cada push na branch publica de novo.
+
+O serviço usa o plano gratuito: dorme após cerca de 15 minutos sem acesso (a primeira visita depois leva uns 50 segundos) e o disco não é persistente. Usuários, coletas e leituras criados no site somem quando o serviço reinicia ou é publicado de novo. O histórico e os gráficos vêm do repositório e não se perdem. O assistente de dados fica desativado, porque exige Python e `OPENAI_API_KEY`.
 
 ## Assistente de dados
 

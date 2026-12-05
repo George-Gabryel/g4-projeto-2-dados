@@ -81,7 +81,7 @@ async function authenticate(session) {
     ? "Acesso de demonstração"
     : currentUser.name;
   $("#user-role").textContent =
-    currentUser.roleLabel + (currentUser.demo ? " · demonstração local" : "");
+    currentUser.roleLabel + (currentUser.demo ? " · demonstração" : "");
   for (const button of document.querySelectorAll(".nav-item"))
     button.hidden = !currentUser.views.includes(button.dataset.view);
   $("#login-screen").hidden = true;

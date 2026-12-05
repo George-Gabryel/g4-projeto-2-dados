@@ -7,11 +7,13 @@ app.server.listen(port, app.host, () => {
   if (app.initialPassword) {
     console.log("Primeiro acesso administrativo: admin@argos.local");
     console.log(
-      "Senha inicial (guarde em local privado): " + app.initialPassword,
+      process.env.ARGOS_ADMIN_PASSWORD
+        ? "Senha inicial: a definida em ARGOS_ADMIN_PASSWORD."
+        : "Senha inicial (guarde em local privado): " + app.initialPassword,
     );
   }
   if (app.demoEnabled)
-    console.log("Demonstração por perfil habilitada no login local.");
+    console.log("Demonstração por perfil habilitada no login.");
 });
 function shutdown() {
   app.server.close(() => {

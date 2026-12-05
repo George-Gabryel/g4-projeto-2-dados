@@ -113,9 +113,11 @@ function listAnalysisFiles() {
 
 export function createApplication(options = {}) {
   const host = options.host || process.env.ARGOS_HOST || "127.0.0.1";
+  const loopback = ["127.0.0.1", "localhost", "::1"].includes(host);
+  const publicDemo =
+    options.publicDemo ?? process.env.ARGOS_PUBLIC_DEMO === "true";
   const demoEnabled =
-    ["127.0.0.1", "localhost", "::1"].includes(host) &&
-    process.env.ARGOS_ALLOW_DEMO !== "false";
+    (loopback || publicDemo) && process.env.ARGOS_ALLOW_DEMO !== "false";
   const history = loadHistorical(options.historicalPath || HISTORICAL_DB);
   const { db, initialPassword } = openStore(
     options.dbPath || OPERATIONAL_DB,
@@ -166,7 +168,7 @@ export function createApplication(options = {}) {
           if (!demoEnabled)
             throw new HttpError(
               403,
-              "Demonstração disponível apenas no servidor local.",
+              "Demonstração desativada neste servidor.",
             );
           account = db
             .prepare("SELECT * FROM users WHERE id=? AND demo=1")
@@ -370,6 +372,11 @@ export function createApplication(options = {}) {
       }
       if (path === "/api/users" && method === "POST") {
         requireRole(user, ["gestao"]);
+        if (user.demo && !loopback)
+          throw new HttpError(
+            403,
+            "Contas de demonstração não criam usuários em servidor público.",
+          );
         const input = await body(request);
         validateNewUser(input);
         const id = randomUUID();

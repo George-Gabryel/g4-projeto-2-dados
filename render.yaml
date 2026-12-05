@@ -1,0 +1,25 @@
+# Blueprint do Render para publicar a aplicação web (frontend/) num link público.
+# No Render: New → Blueprint → escolha este repositório. Veja frontend/README.md, seção "Publicar no Render".
+services:
+  - type: web
+    name: argos
+    runtime: node
+    plan: free
+    # O servidor lê ../argos-analise, então o build parte da raiz do repositório.
+    buildCommand: cd frontend && npm ci
+    startCommand: cd frontend && npm start
+    healthCheckPath: /api/config
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: ARGOS_HOST
+        value: 0.0.0.0
+      - key: ARGOS_HTTPS
+        value: "true"
+      # Mostra os botões de demonstração por perfil na tela de login.
+      - key: ARGOS_PUBLIC_DEMO
+        value: "true"
+      # Senha da conta admin@argos.local. O Render pede o valor ao criar o Blueprint.
+      - key: ARGOS_ADMIN_PASSWORD
+        sync: false
